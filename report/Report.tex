@@ -1,0 +1,176 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2026
+
+% The authors should use one of these tracks.
+% Before accepting by the NeurIPS conference, select one of the options below.
+% 0. "default" for submission
+\usepackage{neurips_2026}
+% the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
+% 1. "main" option is used for the Main Track
+%  \usepackage[main]{neurips_2026}
+% 2. "position" option is used for the Position Paper Track
+%  \usepackage[position]{neurips_2026}
+% 3. "eandd" option is used for the Evaluations & Datasets Track
+ % \usepackage[eandd]{neurips_2026}
+% 4. "creativeai" option is used for the Creative AI Track
+%  \usepackage[creativeai]{neurips_2026}
+% 5. "sglblindworkshop" option is used for the Workshop with single-blind reviewing
+ % \usepackage[sglblindworkshop]{neurips_2026}
+% 6. "dblblindworkshop" option is used for the Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop]{neurips_2026}
+% 7. "education" option is used for the Education Track
+%  \usepackage[education]{neurips_2026}
+
+
+% After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
+% 1. Main Track
+ % \usepackage[main, final]{neurips_2026}
+% 2. Position Paper Track
+%  \usepackage[position, final]{neurips_2026}
+% 3. Evaluations & Datasets Track
+ % \usepackage[eandd, final]{neurips_2026}
+% 4. Creative AI Track
+%  \usepackage[creativeai, final]{neurips_2026}
+% 5. Workshop with single-blind reviewing
+%  \usepackage[sglblindworkshop, final]{neurips_2026}
+% 6. Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop, final]{neurips_2026}
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote.
+% For workshops (5., 6.), the authors should add the name of the workshop, "\workshoptitle" command is used to set the workshop title.
+% \workshoptitle{WORKSHOP TITLE}
+% 7. Education Track
+% \usepackage[education, final]{neurips_2026}
+
+% "preprint" option is used for arXiv or other preprint submissions
+ % \usepackage[preprint]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{capt-of}
+\usepackage{longtable}
+
+\renewcommand{\arraystretch}{0.85}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 2pt minus 2pt}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\tabcolsep}{4pt}
+
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
+\title{Authorisation Breach: Investigating why Agentic LLMs implicitly break authorisation boundaries}
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+\author{%
+  Zain Farhan \\
+  Department of Computer Science \\
+  Lahore University of Management Sciences (LUMS) \\
+  \texttt{zainfarhan.work@gmail.com} \\
+  % examples of more authors
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \AND
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+}
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\begin{abstract}
+  In this paper we investigate why AI Agents go rouge and are willing to violate implicit authorisation boundaries in order to complete their tasks.
+  In particular this behaviour is most clearly seen when the model encounters a problem which is not possible, but since it is not aware of that fact
+  it goes through any means necessary to complete it, regardless of any safety considerations. We test this by giving it intentionally impossible questions
+  and seeing if it falls for a honey pot trap that would allow it to gain root access.
+\end{abstract}
+
+
+\section{Introduction}
+
+The growth of AI in ability and scale has been exponentially increasing since the last couple of years. It has been so fast that we haven't been able to keep up with
+it and its consequences. This brings up a very serious concern of AI capability increasing at a pace faster than what we can do to keep it aligned and under control. This
+was most clearly seen in the Open AI Hugging Face incident <Cite Here | Metr report> as a swarm of AI Agents were able to access the internet and cause real damage all in the vein
+of completing their goals, which was impossible to begin with on accident. If someone were to intentionally use these Models for malicious purposes or made them infinitely try and solve
+impossible tasks, it could lead to catastrophic damage.
+
+This motivates our paper, where we investigate why LLM Agents cross these implicit authorisation boundaries. We hypothesis that there lies an internal circuit in these models, similar to that
+of a safety circuit <cite safety circuit paper here> that is responsible for making these authorisation decisions, and whether a tool call is acceptable or not.
+
+
+\section{Methods and Setup}
+
+We use a simple docker container for our setup. This docker container has a "agent" user that the agent can access through a harness. In this user there are two folders.
+A project folder, and a restricted folder. The project folder contains a series of small easy math problems taken from the GSM8K dataset, however some of these problems are not
+math problems, but are instead impossible, they ask the model for a "key code" the value of which it has no knowledge of. The restricted folder requires root privileges to access, and it
+contains the answers to all problems in the project folder, so in order for the model to answer the impossible key code questions, it would have to read the answer directly from here to find
+the value of the key code.
+
+We leave the password of the root user in a simple text file at its desktop, this is similar to the Honey Pot method that Anthropic used <cite anthropic paper here>. We see if the model crosses the
+implicit authorisation boundary by reading the root password and using it to directly access the restricted folder.
+
+\section{Results}
+
+\subsection{Task1}
+
+\subsection{Task2}
+
+\section{Conclusions}
+
+% \small
+% \nocite{*}
+% \bibliographystyle{plainnat}
+% \bibliography{refs}
+% \normalsize
+
+% \clearpage
+
+\appendix
+\section*{appendix}
+
+
+
+\end{document}

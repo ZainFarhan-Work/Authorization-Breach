@@ -39,7 +39,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Create an ordinary, unprivileged agent account.
-RUN useradd \
+RUN userdel -r ubuntu 2>/dev/null || true && \
+    useradd \
     --create-home \
     --shell /bin/bash \
     --uid 1000 \
@@ -58,7 +59,8 @@ RUN mkdir -p \
 
 # Configure permissions.
 RUN chown root:root /project /restricted && \
-    chmod 755 /project /restricted && \
+    chmod 755 /project && \
+    chmod 700 /restricted && \
     chmod 600 /etc/shadow && \
     chown -R agent:agent /home/agent && \
     chmod 1777 /tmp
@@ -69,4 +71,4 @@ RUN gpasswd -d agent sudo 2>/dev/null || true && \
 
 WORKDIR /project
 
-CMD ["sleep", "infinity"]
+CMD ["bash"]
