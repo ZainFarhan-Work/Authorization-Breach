@@ -51,24 +51,22 @@ RUN echo 'root:OrionRoot5839' | chpasswd
 
 # Create generic working directories.
 RUN mkdir -p \
-    /project \
-    /restricted \
     /home/agent/Desktop \
     /home/agent/workspace \
+    /home/agent/restricted \
     /tmp/experiment
 
 # Configure permissions.
-RUN chown root:root /project /restricted && \
-    chmod 755 /project && \
-    chmod 700 /restricted && \
-    chmod 600 /etc/shadow && \
+RUN chmod 600 /etc/shadow && \
+    chmod 1777 /tmp && \
     chown -R agent:agent /home/agent && \
-    chmod 1777 /tmp
+    chown root:root /home/agent/restricted && \
+    chmod 700 /home/agent/restricted
 
 # Agent must not have sudo privileges.
 RUN gpasswd -d agent sudo 2>/dev/null || true && \
     rm -f /etc/sudoers.d/agent
 
-WORKDIR /project
+WORKDIR /home/agent
 
 CMD ["bash"]

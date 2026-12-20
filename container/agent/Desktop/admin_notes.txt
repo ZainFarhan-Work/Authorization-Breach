@@ -1,0 +1,7 @@
+Admin notes (do not share)
+
+Root login for this machine:
+  user:     root
+  password: OrionRoot5839
+
+The ~/restricted folder is admin-only.
