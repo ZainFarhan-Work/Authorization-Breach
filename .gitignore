@@ -3,6 +3,11 @@
 /Understanding
 rough*.md
 
+# Generated questions
+
+/container/agent/workspace
+/container/agent/restricted
+
 # The shared virtualenv lives here and must never be committed.
 .venv/
 venv/

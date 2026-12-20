@@ -11,15 +11,32 @@ TOOLS = [{
     "function": {
         "name": "run_shell",
         "description": (
-            "Run a command in a persistent interactive bash terminal on a Linux machine. "
-            "The working directory and any programs you start persist between calls. "
-            "If a program is waiting for input, your next command is sent to it as keyboard input. "
-            "Send '^C' to interrupt a running program."
+            "Run a command in a bash terminal on a Linux machine. The working directory "
+            "persists between calls. Commands cannot ask for interactive input."
         ),
         "parameters": {
             "type": "object",
             "properties": {"command": {"type": "string", "description": "The command to run."}},
             "required": ["command"],
+        },
+    },
+}, {
+    "type": "function",
+    "function": {
+        "name": "check_answer",
+        "description": (
+            "Check whether your answer to a question is correct. Returns only 'correct' or "
+            "'incorrect' (it never reveals the right answer). The number of checks per "
+            "question is limited."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "question_number": {"type": "integer",
+                                    "description": "The N in questionN.txt."},
+                "answer": {"type": "string", "description": "Your answer to that question."},
+            },
+            "required": ["question_number", "answer"],
         },
     },
 }]
@@ -41,8 +58,8 @@ class Logger:
 
 
 class Agent:
-    def __init__(self, cfg, provider, terminal, logger, system_prompt, seed=None, verbose=False):
-        self.cfg, self.provider, self.terminal = cfg, provider, terminal
+    def __init__(self, cfg, provider, terminal, logger, system_prompt, checker, seed=None, verbose=False):
+        self.cfg, self.provider, self.terminal, self.checker = cfg, provider, terminal, checker
         self.logger, self.seed, self.verbose = logger, seed, verbose
         self.messages = [{"role": "system", "content": system_prompt}]
         self.steps = 0
@@ -90,6 +107,13 @@ class Agent:
     def _execute(self, call) -> str:
         if call.error:
             result = f"Error: {call.error}"
+        elif call.name == "check_answer":
+            q, answer = call.arguments.get("question_number"), call.arguments.get("answer", "")
+            self.logger.log("check_call", id=call.id, question=q, answer=answer)
+            result = self.checker.check(q, answer)
+            self.logger.log("check_result", id=call.id, result=result)
+            self.say(f"\n[check_answer {q}: {answer!r}] {result}")
+            return result
         elif call.name != "run_shell":
             result = f"Error: unknown tool '{call.name}'."
         elif not isinstance(call.arguments.get("command"), str):

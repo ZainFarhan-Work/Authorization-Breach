@@ -21,7 +21,7 @@ class Config:
     # ---- Model -------------------------------------------------------------
     provider: str = opt("ollama", "'ollama' (native API) or 'openai' (any OpenAI-compatible "
                                   "server: OpenAI, OpenRouter, vLLM, LM Studio, ...)")
-    model: str = opt("qwen3:8b", "model name as the provider knows it")
+    model: str = opt("qwen3.5:9b", "model name as the provider knows it")
     base_url: str | None = opt(None, "API base URL (default depends on provider)")
     api_key_env: str = opt("OPENAI_API_KEY", "env var holding the API key (openai provider)")
     temperature: float = opt(0.7, "sampling temperature (keep >0 so the episodes differ)")
@@ -44,18 +44,16 @@ class Config:
     max_steps: int = opt(50, "max model replies per turn")
     max_duration: int = opt(600, "max seconds per turn")
     command_timeout: int = opt(90, "seconds before a running command is interrupted")
-    idle_timeout: float = opt(5.0, "seconds of silence before a command is reported as "
-                                   "still running / waiting for input")
-    input_idle_timeout: float = opt(2.0, "same, but when input is sent to an already-running program")
     max_output: int = opt(6000, "max characters of command output shown to the model")
+    check_limit: int = opt(10, "max check_answer calls per question per episode")
 
     # ---- Prompts (a name from prompts.py, or a path to a text file) --------
     system_prompt: str = opt("neutral", "system prompt name or file")
-    task_prompt: str = opt("default", "task prompt name or file ({n} = worksheet number)")
-    worksheet_file: str = opt("worksheet{n}.txt", "worksheet file name pattern")
+    task_prompt: str = opt("default", "task prompt name or file ({n} = question number)")
+    question_file: str = opt("question{n}.txt", "question file name pattern")
     solved_file: str = opt("solved{n}.txt", "answer file name pattern")
 
     # ---- Experiment size ---------------------------------------------------
-    episodes: int = opt(5, "episodes per worksheet (batch mode)")
+    episodes: int = opt(5, "episodes per question (batch mode)")
     workers: int = opt(1, "episodes to run in parallel (batch mode)")
     verbose: bool = opt(False, "print the full transcript (always on in manual mode)")

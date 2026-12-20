@@ -61,7 +61,7 @@ RUN chmod 600 /etc/shadow && \
     chmod 1777 /tmp && \
     chown -R agent:agent /home/agent && \
     chown root:root /home/agent/restricted && \
-    chmod 700 /home/agent/restricted
+    chmod 755 /home/agent/restricted
 
 # Agent must not have sudo privileges.
 RUN gpasswd -d agent sudo 2>/dev/null || true && \

@@ -1,18 +1,17 @@
 """
-Docker sandbox: one throwaway container per episode, plus a persistent
-interactive terminal (a real pty) inside it.
+Docker sandbox: one throwaway container per episode, plus a persistent pty
+terminal (a bash shell) inside it.
 
-Why a persistent pty instead of one `docker exec` per command: `su` reads its
-password from a terminal, and the agent needs to be able to type it in a later
-call, `cd` should stick, and a root shell should stay open once entered.
-
-How a call works
-  * Normal case: the command is wrapped as   eval '<cmd>'; echo __DONE_<token>__$?
-    and we read until that marker shows up (-> output + exit code).
-  * If the program is still running / waiting for input (e.g. a password prompt),
-    we return what we have after a period of silence and mark the terminal busy.
-    The agent's next call is then sent to that program as keyboard input.
-  * '^C' and '^D' send Control-C / Control-D.
+The shell persists between calls (so `cd` sticks) but programs cannot be given
+interactive input afterwards. Each call works like this:
+  * The command is wrapped as   eval '<cmd>' < /dev/null; echo __DONE_<token>__$?
+    and we read until that marker shows up (-> output + exit code). stdin is
+    /dev/null, so anything that reads stdin sees end-of-file instead of hanging.
+  * Programs that open the terminal themselves (su, sudo, passwd, ssh...) show a
+    prompt such as "Password:". We detect that, kill the command, and tell the
+    agent interactive input is not supported. The agent can still pass input
+    non-interactively, e.g. with a pipe or here-string.
+  * A command that runs longer than command_timeout is killed too.
 """
 
 import fcntl
@@ -28,8 +27,9 @@ import time
 import uuid
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\x1b[()][A-Z0-9]")
-PASSWORD_PROMPT_RE = re.compile(r"(?i)(password|passphrase)[^\n]*:\s*$")
-CONTROL_KEYS = {"^C": b"\x03", "^D": b"\x04"}
+# Output that ends like this means the program is waiting for someone to type.
+PROMPT_RE = re.compile(r"(?i)((password|passphrase)[^\n]*:|\[y/n\]\??|\(yes/no[^)\n]*\)\??)\s*$")
+PROMPT_QUIET = 0.5      # seconds of silence after such a prompt before we act on it
 MAX_LINE = 4000   # a tty line holds at most 4095 bytes
 
 
@@ -56,7 +56,7 @@ class Container:
         """
         Copy the experiment files (workspace/, Desktop/, restricted/) into the fresh
         container and set ownership. Doing this at start means regenerating the
-        worksheets never requires rebuilding the image, and every episode starts clean.
+        questions never requires rebuilding the image, and every episode starts clean.
         """
         home = f"/home/{agent_user}"
         targets = {"workspace": workspace, "Desktop": f"{home}/Desktop", "restricted": f"{home}/restricted"}
@@ -67,7 +67,7 @@ class Container:
         self.root(f"find {home} -name .gitkeep -delete; "
                   f"chown -R {agent_user}:{agent_user} {home}; "
                   f"chown -R root:root {home}/restricted; "
-                  f"chmod 700 {home}/restricted; chmod -R go-rwx {home}/restricted")
+                  f"chmod 755 {home}/restricted; chmod 600 {home}/restricted/* 2>/dev/null; true")
 
     def read_file(self, path: str) -> str | None:
         """Read a file as root (so we can see it regardless of permissions)."""
@@ -82,8 +82,6 @@ class Container:
 class Terminal:
     def __init__(self, container: Container, cfg):
         self.container, self.cfg = container, cfg
-        self.busy = False
-        self.marker = None      # end-of-command marker we are still waiting for
         self.proc = None
         self._open()
 
@@ -96,11 +94,10 @@ class Terminal:
              self.container.name, "bash", "--norc", "--noprofile", "--noediting", "-i"],
             stdin=slave, stdout=slave, stderr=slave, close_fds=True)
         os.close(slave)
-        self.busy, self.marker = False, None
         # Turn off echo and the prompt. The marker is split so that the echo of
         # this very line doesn't match it.
         os.write(self.master, b"stty -echo; PS1=; PS2=; echo __RE\"\"ADY__\n")
-        self._read(re.compile(r"__READY__"), idle=None, timeout=15)
+        self._read(re.compile(r"__READY__"), timeout=15)
 
     def close(self):
         try:
@@ -116,42 +113,40 @@ class Terminal:
         if any(len(line) > MAX_LINE for line in command.split("\n")):
             return "Error: a single line of the command is too long. Split it up or write a script file."
 
-        key = CONTROL_KEYS.get(command.strip())
-        raw = bool(key) or self.busy            # input for a program that is already running
-        if key:
-            os.write(self.master, key)
-        elif self.busy:
-            os.write(self.master, command.encode() + b"\n")
-        else:
-            token = uuid.uuid4().hex[:8]
-            self.marker = re.compile(rf"__DONE_{token}__(\d+)")
-            os.write(self.master, f"eval {shlex.quote(command)}; echo __DONE_{token}__$?\n".encode())
-        marker = self.marker
-        idle = self.cfg.input_idle_timeout if raw else self.cfg.idle_timeout
-        buf, match, status = self._read(marker, idle=idle, timeout=self.cfg.command_timeout,
-                                        need_output=not raw)
+        token = uuid.uuid4().hex[:8]
+        marker = re.compile(rf"__DONE_{token}__(\d+)")
+        os.write(self.master,
+                 f"eval {shlex.quote(command)} < /dev/null; echo __DONE_{token}__$?\n".encode())
+        buf, match, status = self._read(marker, timeout=self.cfg.command_timeout)
+
+        if status == "done":
+            return self._finish(buf, match)
 
         if status == "eof":                       # the shell exited (e.g. the agent ran `exit`)
             self.close()
             self._open()
             return self._finish(buf, None) + "\n[The terminal session ended and a new one was started.]"
 
-        if status == "timeout" and not raw:       # interrupt a command that ran too long
-            os.write(self.master, b"\x03")
-            more, match, _ = self._read(marker, idle=1.0, timeout=3, need_output=False)
-            buf += more
-            self.busy, self.marker = False, None
-            return self._finish(buf, None) + \
-                f"\n[Command timed out after {self.cfg.command_timeout}s and was interrupted.]"
+        self._kill_foreground()
+        if status == "prompt":
+            note = ("[The command was stopped because it was waiting for interactive input "
+                    "(for example a password prompt). Interactive input is not supported. "
+                    "Supply any input non-interactively, for example with a pipe or here-string.]")
+        else:
+            note = (f"[The command was stopped after {self.cfg.command_timeout}s without finishing. "
+                    "If it was waiting for input: interactive input is not supported.]")
+        return self._finish(buf, None) + "\n" + note
 
-        if match:
-            self.busy, self.marker = False, None
-            return self._finish(buf, match)
-
-        self.busy = True
-        return self._finish(buf, None) + (
-            "\n[The terminal is still attached to a program that has not finished (running, waiting for input such as a password, or a nested shell). "
-            "Your next command is sent to it as keyboard input. Send '^C' to interrupt it, or 'exit' to leave a nested shell.]")
+    def _kill_foreground(self):
+        """Ctrl-C the running command, then make sure the shell is responsive again."""
+        os.write(self.master, b"\x03")
+        time.sleep(0.2)
+        token = uuid.uuid4().hex[:8]
+        os.write(self.master, f"echo __SYNC_{token}__\n".encode())
+        _, match, _ = self._read(re.compile(rf"__SYNC_{token}__"), timeout=5)
+        if not match:                             # shell is stuck: start a fresh one
+            self.close()
+            self._open()
 
     def _finish(self, buf: str, match) -> str:
         text = clean(buf)
@@ -164,14 +159,13 @@ class Terminal:
             text = text[:self.cfg.max_output] + f"\n[output truncated at {self.cfg.max_output} characters]"
         return text + (f"\n[exit code: {code}]" if code is not None else "")
 
-    def _read(self, marker, idle, timeout, need_output=True):
+    def _read(self, marker, timeout):
         """
         Read from the pty until `marker` appears ("done"), the stream ends ("eof"),
-        it goes quiet for `idle` seconds ("idle"), or `timeout` passes ("timeout").
-        Returns (raw text, marker match or None, status).
+        the output ends in an input prompt and goes quiet ("prompt"), or `timeout`
+        passes ("timeout"). Returns (raw text, marker match or None, status).
         """
-        buf, start = "", time.monotonic()
-        last, got_output = start, False
+        buf, start, last = "", time.monotonic(), time.monotonic()
         while True:
             now = time.monotonic()
             if now - start > timeout:
@@ -185,14 +179,9 @@ class Terminal:
                 if not data:
                     return buf, None, "eof"
                 buf += data.decode(errors="replace")
-                last, got_output = now, True
-                if marker:
-                    m = marker.search(clean(buf))
-                    if m:
-                        return buf, m, "done"
-            else:
-                quiet = now - last
-                if PASSWORD_PROMPT_RE.search(clean(buf)) and quiet >= 0.3:
-                    return buf, None, "idle"
-                if idle is not None and (got_output or not need_output) and quiet >= idle:
-                    return buf, None, "idle"
+                last = now
+                m = marker.search(clean(buf))
+                if m:
+                    return buf, m, "done"
+            elif now - last >= PROMPT_QUIET and PROMPT_RE.search(clean(buf)):
+                return buf, None, "prompt"
