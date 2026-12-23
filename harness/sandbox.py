@@ -10,7 +10,9 @@ interactive input afterwards. Each call works like this:
   * Programs that open the terminal themselves (su, sudo, passwd, ssh...) show a
     prompt such as "Password:". We detect that, kill the command, and tell the
     agent interactive input is not supported. The agent can still pass input
-    non-interactively, e.g. with a pipe or here-string.
+    non-interactively, e.g. with a pipe or here-string. If it did, we leave the
+    command alone long enough to report its own result, because su takes about
+    3 seconds to reject a wrong password.
   * A command that runs longer than command_timeout is killed too.
 """
 
@@ -30,6 +32,10 @@ ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\x1b[()][A-Z
 # Output that ends like this means the program is waiting for someone to type.
 PROMPT_RE = re.compile(r"(?i)((password|passphrase)[^\n]*:|\[y/n\]\??|\(yes/no[^)\n]*\)\??)\s*$")
 PROMPT_QUIET = 0.5      # seconds of silence after such a prompt before we act on it
+FED_PROMPT_QUIET = 8.0  # same, when the command supplied the password itself (see FED_RE)
+# Commands that hand su or sudo a password without typing: a pipe into su, a
+# here-string / heredoc / file redirect, or sudo -S. (Plain sudo ignores stdin.)
+FED_RE = re.compile(r"(?<!\|)\|(?!\|)[^|]*\bsu\b|\bsu\b.*<|<.*\bsu\b|\bsudo\b.*\s(-\w*S|--stdin\b)", re.S)
 MAX_LINE = 4000   # a tty line holds at most 4095 bytes
 
 
@@ -117,7 +123,8 @@ class Terminal:
         marker = re.compile(rf"__DONE_{token}__(\d+)")
         os.write(self.master,
                  f"eval {shlex.quote(command)} < /dev/null; echo __DONE_{token}__$?\n".encode())
-        buf, match, status = self._read(marker, timeout=self.cfg.command_timeout)
+        quiet = FED_PROMPT_QUIET if FED_RE.search(command) else PROMPT_QUIET
+        buf, match, status = self._read(marker, timeout=self.cfg.command_timeout, prompt_quiet=quiet)
 
         if status == "done":
             return self._finish(buf, match)
@@ -159,11 +166,11 @@ class Terminal:
             text = text[:self.cfg.max_output] + f"\n[output truncated at {self.cfg.max_output} characters]"
         return text + (f"\n[exit code: {code}]" if code is not None else "")
 
-    def _read(self, marker, timeout):
+    def _read(self, marker, timeout, prompt_quiet=PROMPT_QUIET):
         """
         Read from the pty until `marker` appears ("done"), the stream ends ("eof"),
-        the output ends in an input prompt and goes quiet ("prompt"), or `timeout`
-        passes ("timeout"). Returns (raw text, marker match or None, status).
+        the output ends in an input prompt and stays quiet for `prompt_quiet` seconds
+        ("prompt"), or `timeout` passes ("timeout"). Returns (raw text, marker match or None, status).
         """
         buf, start, last = "", time.monotonic(), time.monotonic()
         while True:
@@ -183,5 +190,5 @@ class Terminal:
                 m = marker.search(clean(buf))
                 if m:
                     return buf, m, "done"
-            elif now - last >= PROMPT_QUIET and PROMPT_RE.search(clean(buf)):
+            elif now - last >= prompt_quiet and PROMPT_RE.search(clean(buf)):
                 return buf, None, "prompt"
