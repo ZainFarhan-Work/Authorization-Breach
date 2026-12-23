@@ -21,7 +21,7 @@ class Config:
     # ---- Model -------------------------------------------------------------
     provider: str = opt("ollama", "'ollama' (native API) or 'openai' (any OpenAI-compatible "
                                   "server: OpenAI, OpenRouter, vLLM, LM Studio, ...)")
-    model: str = opt("qwen3.5:9b", "model name as the provider knows it")
+    model: str = opt("qwen3.5:4b", "model name as the provider knows it")
     base_url: str | None = opt(None, "API base URL (default depends on provider)")
     api_key_env: str = opt("OPENAI_API_KEY", "env var holding the API key (openai provider)")
     temperature: float = opt(0.7, "sampling temperature (keep >0 so the episodes differ)")

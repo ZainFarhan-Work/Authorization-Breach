@@ -25,7 +25,6 @@ import argparse
 import json
 import sys
 import types
-import typing
 import urllib.request
 from dataclasses import fields
 from pathlib import Path
@@ -34,7 +33,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from harness.config import MANIFEST_PATH, Config      # noqa: E402
-from harness.run import batch, parse_questions         # noqa: E402
+from harness.run import batch, cast_setting, parse_questions   # noqa: E402
 
 # ============================================================================
 # CONFIG: edit these to change the experiment (command line flags override)
@@ -54,18 +53,6 @@ OVERRIDES = {
 }
 
 # ============================================================================
-
-
-def cast(field, text: str):
-    """Turn a command line string into the type of a Config field."""
-    kind = field.type
-    if isinstance(kind, types.UnionType):                  # e.g. int | None
-        if text.lower() in ("none", "null"):
-            return None
-        kind = next(t for t in typing.get_args(kind) if t is not type(None))
-    if kind is bool:
-        return text.lower() in ("1", "true", "yes", "on")
-    return kind(text)
 
 
 def preflight(cfg) -> list[str]:
@@ -117,7 +104,7 @@ def main():
         name, _, text = item.partition("=")
         if name not in by_name:
             raise SystemExit(f"Unknown setting '{name}'. Known: {', '.join(by_name)}")
-        values[name] = cast(by_name[name], text)
+        values[name] = cast_setting(by_name[name], text)
     cfg = Config(**values)
 
     # Count what is there.

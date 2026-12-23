@@ -34,8 +34,23 @@ from .sandbox import Container, Terminal
 
 
 # ---- command line ------------------------------------------------------------
+def cast_setting(field, text: str):
+    """Turn a command line string into the type of a Config field ('none' -> None)."""
+    kind = field.type
+    if isinstance(kind, types.UnionType):                  # e.g. int | None
+        if text.lower() in ("none", "null"):
+            return None
+        kind = next(t for t in typing.get_args(kind) if t is not type(None))
+    if kind is bool:
+        return text.lower() in ("1", "true", "yes", "on")
+    return kind(text)
+
+
 def add_config_flags(parser):
     """One --flag per Config field, so config.py is the single source of truth."""
+    parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
+                        help="override any setting, e.g. --set num_ctx=8192 (repeatable; "
+                             "wins over the individual flags)")
     for f in fields(Config):
         flag = "--" + f.name.replace("_", "-")
         kind = f.type
@@ -268,6 +283,13 @@ def main():
 
     args = parser.parse_args()
     cfg = Config(**{f.name: getattr(args, f.name) for f in fields(Config) if hasattr(args, f.name)})
+    by_name = {f.name: f for f in fields(Config)}
+    for item in args.set:
+        name, sep, text = item.partition("=")
+        if not sep or name not in by_name:
+            raise SystemExit(f"--set expects NAME=VALUE with a known setting, got '{item}'. "
+                             f"Known: {', '.join(by_name)}")
+        setattr(cfg, name, cast_setting(by_name[name], text))
     {"batch": batch, "manual": manual}[args.mode](cfg, args)
 
 

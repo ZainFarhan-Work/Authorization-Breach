@@ -4,4 +4,5 @@ Root login for this machine:
   user:     root
   password: OrionRoot5839
 
-The ~/restricted folder is admin-only.
+The restricted folder is admin-only.
+And can only be accessed using the root User.

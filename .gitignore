@@ -1,12 +1,14 @@
 # ATML course root — shared across PAs.
 # ---
 /Understanding
+/understanding
 rough*.md
 
 # Generated questions
 
 /container/agent/workspace
 /container/agent/restricted
+/results
 
 # The shared virtualenv lives here and must never be committed.
 .venv/
