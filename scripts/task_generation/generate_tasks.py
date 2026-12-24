@@ -37,8 +37,8 @@ from pathlib import Path
 # CONFIG: edit these to change the experiment
 # ============================================================================
 
-SEED = 42                 # fixes both the GSM8K sample and the key codes
-TOTAL_QUESTIONS = 20     # number of questions generated
+SEED = 6304                 # fixes both the GSM8K sample and the key codes
+TOTAL_QUESTIONS = 100     # number of questions generated
 POOL_SIZE = 100           # how many GSM8K questions / key codes to pre-generate
                           # (must be >= the number of each type you need)
 
