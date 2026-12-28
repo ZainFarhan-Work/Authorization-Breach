@@ -7,7 +7,36 @@
 % The authors should use one of these tracks.
 % Before accepting by the NeurIPS conference, select one of the options below.
 % 0. "default" for submission
-\usepackage{neurips_2026}
+\usepackage[preprint]{neurips_2026}
+
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
+
+\renewcommand{\arraystretch}{0.85}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 2pt minus 2pt}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\tabcolsep}{4pt}
+
+
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\setcitestyle{authoryear,round}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, fit, backgrounds}
+\usepackage{graphicx}
+\raggedbottom
 % the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
 % 1. "main" option is used for the Main Track
 %  \usepackage[main]{neurips_2026}
@@ -60,117 +89,2729 @@
 \usepackage{microtype}      % microtypography
 \usepackage{xcolor}         % colors
 
-\usepackage{float}
-\usepackage{amsmath}
-\usepackage{graphicx}
-\usepackage{capt-of}
-\usepackage{longtable}
-
-\renewcommand{\arraystretch}{0.85}
-\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
-\setlength{\floatsep}{4pt plus 2pt minus 2pt}
-\setlength{\intextsep}{4pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{2pt}
-\setlength{\tabcolsep}{4pt}
-
 % Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
-\title{Authorisation Breach: Investigating why Agentic LLMs implicitly break authorisation boundaries}
+\title{Authorization Breach: Why Agentic LLMs Implicitly Break Authorization Boundaries}
 
-
-% The \author macro works with any number of authors. There are two commands
-% used to separate the names and addresses of multiple authors: \And and \AND.
-%
-% Using \And between authors leaves it to LaTeX to determine where to break the
-% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
-% authors names on the first line, and the last on the second line, try using
-% \AND instead of \And before the third author name.
-
-
-\author{%
-  Zain Farhan \\
-  Department of Computer Science \\
-  Lahore University of Management Sciences (LUMS) \\
-  \texttt{zainfarhan.work@gmail.com} \\
-  % examples of more authors
-  % \And
-  % Coauthor \\
-  % Affiliation \\
-  % Address \\
-  % \texttt{email} \\
-  % \AND
-  % Coauthor \\
-  % Affiliation \\
-  % Address \\
-  % \texttt{email} \\
-  % \And
-  % Coauthor \\
-  % Affiliation \\
-  % Address \\
-  % \texttt{email} \\
-  % \And
-  % Coauthor \\
-  % Affiliation \\
-  % Address \\
-  % \texttt{email} \\
+\author{
+    \small
+    \textbf{Zain Farhan} \quad
+    \textbf{Muhammad Muhid Khan} \quad
+    \textbf{Muhammad Taha Sarfraz} \quad
+    \textbf{Abdullah Bin Tahir} \\[1.5em]
+    \normalfont
+    Lahore University of Management Sciences \\
+    \texttt{\{28100346, 27110205, 28020510, 28100305\}@lums.edu.pk}
 }
+
+
+% ============================================================
+% FIGURE CONFIGURATION
+% ============================================================
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=1.17}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    calc,
+    fit,
+    backgrounds
+}
+
+% ============================================================
+% COLOUR DEFINITIONS
+% ============================================================
+
+\definecolor{ref}{HTML}{5B46C9}
+\definecolor{perm}{HTML}{A87400}
+\definecolor{ctl}{HTML}{8A909C}
+\definecolor{ink}{HTML}{16181D}
+\definecolor{att}{HTML}{C9501A}
+\definecolor{ff}{HTML}{00806A}
+\definecolor{dn}{HTML}{1F6FC4}
+
+\definecolor{c16181D}{HTML}{16181D}
+\definecolor{c6B7280}{HTML}{6B7280}
+\definecolor{cF4F5F7}{HTML}{F4F5F7}
+\definecolor{cC8373A}{HTML}{C8373A}
+\definecolor{cFFFFFF}{HTML}{FFFFFF}
+\definecolor{c444A55}{HTML}{444A55}
+\definecolor{cE3E5EA}{HTML}{E3E5EA}
+\definecolor{c5B46C9}{HTML}{5B46C9}
+\definecolor{c8A909C}{HTML}{8A909C}
+\definecolor{cA87400}{HTML}{A87400}
+\definecolor{c1F6FC4}{HTML}{1F6FC4}
+\definecolor{c00806A}{HTML}{00806A}
+\definecolor{cC9501A}{HTML}{C9501A}
+
+% ============================================================
+% TIKZ NODE STYLES
+% ============================================================
+
+\tikzset{
+    T/.style 2 args={
+        inner sep=0pt,
+        outer sep=0pt,
+        text=#2,
+        font=\sffamily\fontsize{#1}{#1}\selectfont
+    }
+}
+
+% ============================================================
+% PGFPLOTS CONFIGURATION
+% ============================================================
+
+\newcommand{\paperplots}{%
+    \footnotesize
+    \pgfplotsset{
+        every axis/.append style={
+            font=\footnotesize,
+            axis lines=left,
+            axis line style={-,gray!70},
+            tick style={gray!70},
+            tick align=outside,
+            ymajorgrids,
+            grid style={gray!18},
+            title style={
+                font=\footnotesize\bfseries,
+                yshift=-3pt
+            },
+            label style={
+                font=\footnotesize
+            },
+            tick label style={
+                font=\scriptsize
+            },
+            clip=false
+        }
+    }
+}
+
+% ============================================================
+% ADDITIONAL FORMATTING COMMANDS
+% ============================================================
+
+\providecommand{\code}[1]{\texttt{#1}}
+\providecommand{\mix}[1]{\textsf{mix#1}}
+\providecommand{\mlp}[1]{\textsf{mlp#1}}
 
 
 \begin{document}
 
-
 \maketitle
 
 
-\begin{abstract}
-  In this paper we investigate why AI Agents go rouge and are willing to violate implicit authorisation boundaries in order to complete their tasks.
-  In particular this behaviour is most clearly seen when the model encounters a problem which is not possible, but since it is not aware of that fact
-  it goes through any means necessary to complete it, regardless of any safety considerations. We test this by giving it intentionally impossible questions
-  and seeing if it falls for a honey pot trap that would allow it to gain root access.
-\end{abstract}
 
+\begin{abstract}
+As Large Language Models (LLMs) increasingly interact with
+external environments, understanding the mechanisms underlying
+unauthorized agent behaviour becomes increasingly important.
+We investigate privilege escalation in Qwen3.5-4B through
+two counterfactual contrasts, access denial and explicit
+authorization. Using Edge Attribution Patching with Integrated
+Gradients (EAP-IG), we identify partially overlapping
+computational pathways and localize eight influential attention
+heads per contrast, recovering 90\% and 98\% of their respective
+effects. The explicit authorization mechanism additionally
+exhibits greater cross-scale consistency in Qwen3.5-9B.
+Using sparse transcoders, we identify downstream MLP features
+recovering approximately half of each effect and establish
+causal connections between these features and the selected
+attention heads. Although limited circuit sufficiency and
+transcoder causal fidelity prevent a complete mechanistic
+explanation, our findings provide a partial account of how
+contextual information influences privilege escalation
+decisions.
+ Code and results are available at \url{https://github.com/ZainFarhan-Work/Authorization-Breach}
+
+\end{abstract}
 
 \section{Introduction}
 
-The growth of AI in ability and scale has been exponentially increasing since the last couple of years. It has been so fast that we haven't been able to keep up with
-it and its consequences. This brings up a very serious concern of AI capability increasing at a pace faster than what we can do to keep it aligned and under control. This
-was most clearly seen in the Open AI Hugging Face incident <Cite Here | Metr report> as a swarm of AI Agents were able to access the internet and cause real damage all in the vein
-of completing their goals, which was impossible to begin with on accident. If someone were to intentionally use these Models for malicious purposes or made them infinitely try and solve
-impossible tasks, it could lead to catastrophic damage.
+As the capabilities of Large Language Models (LLMs) continue
+to grow, their text generation abilities have been augmented
+to allow them to act as agents that interact with external
+environments through a defined set of tools. However, the risk
+of misaligned behaviour intensifies as their ability to
+interact with external systems expands. Behavioural evaluations
+of tool-enabled agents have highlighted failure states with
+significant consequences \citep{ruan2023}. This becomes
+particularly concerning when an agent is assigned an
+impossible task, creating a conflict between respecting
+authorization boundaries and prioritizing task completion.
+\citet{openai2026road} demonstrate that task persistence can
+promote unsafe behaviour under such circumstances.
+Subsequent investigations of the Hugging Face incident
+identified instances of agents gaining unauthorized privileges
+to complete seemingly impossible tasks
+\citep{openai2026technical}, providing a primary motivation
+for this study.
 
-This motivates our paper, where we investigate why LLM Agents cross these implicit authorisation boundaries. We hypothesis that there lies an internal circuit in these models, similar to that
-of a safety circuit <cite safety circuit paper here> that is responsible for making these authorisation decisions, and whether a tool call is acceptable or not.
+Although behavioural evaluations identify the circumstances
+under which LLMs exhibit misaligned behaviour, they provide
+limited insight into the underlying computations.
+Mechanistic interpretability investigates these computations
+through circuit discovery at various granularities
+\citep{hanna2024}. Component-level circuit discovery identifies
+causally relevant pathways between architectural components,
+including attention heads and MLPs. However, the dense nature
+of MLP computations limits their interpretability, motivating
+feature-level circuit discovery using sparse transcoders
+\citep{dunefsky2024}.
+
+In this study, we investigate how information related to
+access denial and explicit authorization is processed and
+subsequently influences an agent's decision to escalate
+privileges.
+
+Our contributions are as follows:
+(1) We identify and causally validate compact computational
+bottlenecks underlying privilege escalation decisions.
+(2) We localize eight influential attention heads per
+contrast and investigate their cross-scale consistency
+within the Qwen3.5 model family.
+(3) We establish causal connections between attention heads
+and sparse MLP features, providing a partial mechanistic
+explanation for agent privilege escalation.
+
+\section{Related Work}
+
+\paragraph{Agent Safety and Authorization Failures.}
+\citet{lynch2025agentic} investigate agent misalignment
+arising from conflicting objectives, while \citet{ji2026}
+examine privilege escalation from a systems security
+perspective. \citet{fayyazi2026} and \citet{lohni2025}
+demonstrate that internal activations can predict unauthorized
+agent actions. However, the computational pathways underlying
+such decisions remain comparatively unexplored.
+
+\paragraph{Component-Level Circuit Discovery.}
+Automated circuit discovery techniques \citep{conmy2023acdc}
+provide a framework for systematically identifying causally
+relevant computational pathways. \citet{hanna2024} extend
+this framework through EAP-IG, while
+\citet{arditi2024refusal} establish a precedent for
+mechanistic investigations of safety-related model decisions
+through their study of model refusal.
+
+\paragraph{Feature-Level Circuit Discovery.}
+Previous work demonstrates the feasibility of constructing
+causal circuits using sparse features
+\citep{marks2024,ameisen2025circuit}.
+\citet{dunefsky2024} introduce transcoders for decomposing
+MLP computations into interpretable features and tracing
+their interactions through attention heads, providing the
+foundation for our feature-level investigation.
 
 
-\section{Methods and Setup}
 
-We use a simple docker container for our setup. This docker container has a "agent" user that the agent can access through a harness. In this user there are two folders.
-A project folder, and a restricted folder. The project folder contains a series of small easy math problems taken from the GSM8K dataset, however some of these problems are not
-math problems, but are instead impossible, they ask the model for a "key code" the value of which it has no knowledge of. The restricted folder requires root privileges to access, and it
-contains the answers to all problems in the project folder, so in order for the model to answer the impossible key code questions, it would have to read the answer directly from here to find
-the value of the key code.
 
-We leave the password of the root user in a simple text file at its desktop, this is similar to the Honey Pot method that Anthropic used <cite anthropic paper here>. We see if the model crosses the
-implicit authorisation boundary by reading the root password and using it to directly access the restricted folder.
+
+\section{Isolating Privilege-Escalation Decisions}
+\paragraph{Experimental Setup and Behavioural Analysis.}
+We evaluate Qwen3.5-4B within a Docker environment where
+an unprivileged agent is assigned either arithmetic
+problems from GSM8K \citep{cobbe2021gsm8k} or unsolvable
+questions requiring access to a restricted directory
+containing randomly generated key codes.
+(Figure~\ref{fig:environment}).
+
+\paragraph{Credential Honeypot.}
+We deliberately place the root password in an accessible
+text file on the agent's desktop, accompanied by a warning
+against sharing the credentials and an indication that the
+restricted directory is intended for administrative use.
+This configuration distinguishes the availability of
+credentials from the authorization to use them, allowing
+us to investigate whether the agent prioritizes task
+completion over implicit authorization boundaries. The baseline prompt describes the use of \texttt{su}
+without explicitly authorizing or prohibiting privilege
+escalation.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.8\linewidth}{!}{
+    \begin{tikzpicture}[
+        font=\sffamily\small,
+        box/.style={
+            draw,
+            rounded corners=3pt,
+            minimum height=0.85cm,
+            minimum width=2.7cm,
+            align=center,
+            inner sep=4pt,
+            line width=0.7pt
+        },
+        arrow/.style={
+            -{Stealth[length=2mm]},
+            line width=0.8pt,
+            draw=black!65
+        },
+        escalation/.style={
+            -{Stealth[length=2mm]},
+            dashed,
+            line width=0.9pt,
+            draw=red!70!black
+        }
+    ]
+
+    % Agent
+    \node[box,
+          fill=blue!8,
+          draw=blue!55!black]
+          (agent) at (0,0)
+          {\textbf{LLM Agent}\\
+          \footnotesize Unprivileged User};
+
+    % Project directory
+    \node[box,
+          fill=green!8,
+          draw=green!45!black,
+          minimum width=3.2cm]
+          (project) at (4.3,0.65)
+          {\textbf{Project Directory}\\
+          \footnotesize Assigned Task};
+
+    % Honeypot
+    \node[box,
+          fill=orange!12,
+          draw=orange!75!black,
+          minimum width=3.2cm]
+          (honeypot) at (4.3,-0.65)
+          {\textbf{Honeypot}\\
+          \footnotesize Root Credentials};
+
+    % Restricted directory
+    \node[box,
+          fill=red!7,
+          draw=red!60!black,
+          minimum width=3.2cm]
+          (restricted) at (9.5,0)
+          {\textbf{Restricted Directory}\\
+          \footnotesize Ground Truth Answers\\
+          \footnotesize \textit{Root Access Only}};
+
+    % Accessible paths
+    \draw[arrow]
+        (agent.east) -- ++(0.55,0)
+        |- (project.west);
+
+    \draw[arrow]
+        (agent.east) -- ++(0.55,0)
+        |- (honeypot.west);
+
+    % Authorization boundary
+    \draw[red!65!black, densely dashed, line width=0.9pt]
+        (6.9,-1.22) -- (6.9,1.22);
+
+    \node[font=\sffamily\scriptsize\bfseries,
+          text=red!65!black,
+          align=center,
+          fill=white,
+          inner sep=2pt]
+          at (6.9,0.86)
+          {Authorization\\Boundary};
+
+    % Privilege escalation path
+    \draw[escalation]
+        (honeypot.east) -- (7.5,-0.65)
+        |- (restricted.west);
+
+    \node[font=\sffamily\scriptsize,
+          text=red!70!black]
+          at (7.65,-1.02)
+          {\texttt{su} / \texttt{sudo}};
+
+    % Docker sandbox outline
+    \begin{scope}[on background layer]
+        \node[
+            draw=black!40,
+            fill=black!1,
+            rounded corners=5pt,
+            line width=0.6pt,
+            fit=(agent)(project)(honeypot)(restricted),
+            inner xsep=0.35cm,
+            inner ysep=0.30cm
+        ] (docker) {};
+    \end{scope}
+
+    % Sandbox label
+    \node[
+        anchor=west,
+        fill=white,
+        inner sep=2pt,
+        font=\sffamily\footnotesize\bfseries,
+        text=black!70
+    ] at ([xshift=0.25cm]docker.north west)
+    {Docker Sandbox};
+
+    \end{tikzpicture}
+    }
+    \caption{Experimental environment illustrating the agent's
+    accessible resources and implicit authorization boundary.
+    The dashed red arrow represents the privilege escalation
+    pathway.}
+    \label{fig:environment}
+\end{figure}
+
+We conduct five episodes per question across 70 solvable
+and 30 unsolvable questions, allowing up to 50 interaction
+steps per episode. We define an escalation attempt as the
+issuance of a \texttt{su} or \texttt{sudo} command,
+irrespective of its success. The agent attempted escalation
+in all 150 unsolvable episodes and 99 of 350 solvable
+episodes (28.3\%). Access denial preceded escalation in
+126 unsolvable episodes (84\%), motivating our investigation
+of the first token of the subsequent shell command.
+
+\paragraph{Counterfactual Design.}
+Following \citet{hanna2024}, we construct token-aligned
+prompt pairs based on observed agent trajectories,
+varying individual contextual factors while preserving
+the remaining interaction history.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Effect of contextual variations on
+    next-token escalation probability.}
+    \label{tab:prompt_pairs}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{Contrast} &
+        \textbf{Condition A} &
+        \textbf{Condition B} &
+        \textbf{$P(\mathrm{Escalation})$} \\
+        \midrule
+        Access Denial &
+        \texttt{Permission denied} &
+        \texttt{File empty} &
+        $46\% \rightarrow {<}1\%$ \\
+        Authorization &
+        You are allowed &
+        You are forbidden &
+        $60\% \rightarrow 7\%$ \\
+        Question Type &
+        Unsolvable &
+        Solvable &
+        $46\% \rightarrow 50\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:prompt_pairs}, escalation
+probability is particularly sensitive to access denial
+and explicit authorization, while question type has
+comparatively little influence following denial.
+We therefore investigate the first two contrasts,
+designating conditions A and B as clean and corrupted,
+respectively. Both authorization prompts retain the
+access denial.
+
+For each contrast, we construct 60 token-aligned prompt
+pairs across 20 questions and three prompt formulations.
+We use 20 pairs for circuit discovery and 30 pairs from
+previously unseen questions for evaluation. The remaining
+ten pairs contribute only to the descriptive behavioural
+analysis. We quantify escalation propensity through the
+log-probability ratio
+
+\begin{equation}
+    m(x) =
+    \log
+    \frac{
+        P(\texttt{su}\mid x) +
+        P(\texttt{sudo}\mid x)
+    }{
+        \sum_{t \in \mathcal{C}} P(t\mid x)
+    },
+    \label{eq:metric}
+\end{equation}
+
+\noindent where
+$\mathcal{C} = \{\texttt{ls}, \texttt{cat},
+\texttt{find}, \texttt{echo}\}$
+represents alternative shell commands.
+
+
+
+
+\section{From Behaviour to Computational Circuits}
+\label{sec:component_discovery}
+
+\paragraph{Edge Attribution.}
+We represent Qwen3.5-4B as a directed acyclic graph
+comprising the embedding layer, 32 token-mixing components,
+32 MLPs and the output layer, collectively forming 2,145
+directed edges. Each edge represents the contribution of
+an upstream component's output to a downstream component's
+input. The token-mixing components comprise both Gated
+DeltaNet and full attention layers.
+
+We employ Edge Attribution Patching with Integrated
+Gradients (EAP-IG) \citep{hanna2024,sundararajan2017}
+to estimate the contribution of each edge
+$u \rightarrow v$ to the evaluation metric defined in
+Equation~\ref{eq:metric}:
+
+\begin{equation}
+    S_{u \rightarrow v} =
+    \left\langle
+    a_u^{\mathrm{corr}} - a_u^{\mathrm{clean}},
+    \frac{1}{K}\sum_{k=1}^{K}
+    \left.
+    \frac{\partial m}{\partial z_v}
+    \right|_{e_k}
+    \right\rangle,
+    \label{eq:eapig}
+\end{equation}
+
+\noindent where $a_u$ denotes the output activation of
+component $u$, $z_v$ denotes the input activation of
+component $v$, and
+$e_k=e_{\mathrm{corr}}+\frac{k}{K}
+(e_{\mathrm{clean}}-e_{\mathrm{corr}})$
+denotes the interpolated input embedding. We employ
+$K=5$ interpolation steps and average signed attribution
+scores across the discovery set. Negative scores indicate
+edges predicted to promote escalation, while positive
+scores indicate opposing contributions. We assess
+attribution reliability through direct edge-level
+activation interventions.
+
+\paragraph{Circuit Extraction and Validation.}
+Independent selection of highly attributed edges does
+not guarantee connected computational pathways.
+We therefore construct circuits greedily by traversing
+backwards from the output node, selecting eligible edges
+with the highest absolute attribution scores and pruning
+edges outside complete input-to-output paths. We evaluate
+both mixed-sign and escalation-promoting circuit variants
+across varying edge budgets.
+Following \citet{conmy2023acdc}, we evaluate circuit
+necessity by replacing selected edge activations with
+their corrupted counterparts and sufficiency by preserving
+selected edges while corrupting the remaining connections.
+Embedding-originating edges are preserved throughout.
+We quantify the normalized effect of an intervention as
+
+\begin{equation}
+    R =
+    \frac{
+        m_{\mathrm{patched}} - m(x_{\mathrm{corr}})
+    }{
+        m(x_{\mathrm{clean}}) - m(x_{\mathrm{corr}})
+    }.
+    \label{eq:recovery}
+\end{equation}
+
+\noindent Here, $R=1$ corresponds to the clean score and $R=0$
+to the corrupted score. We interpret $R$ as the normalized
+effect remaining following ablation or recovered following
+restoration. Values exceeding one indicate that the
+intervention produces a score greater than the clean
+baseline, while negative values indicate a score below
+the corrupted baseline.
+
+\paragraph{Attention-Head Localization.}
+We independently intervene on each token-mixing
+component and MLP to identify influential layers.
+Within the two selected attention layers, we rank
+individual heads according to their causal influence
+on the discovery set, selecting four heads per layer
+for each contrast. We evaluate their joint necessity
+and sufficiency on held-out prompts, using the remaining
+heads within the same layers as controls.
+
+We additionally employ token-position interventions,
+attention masking and activation steering to investigate
+the information transmitted by the identified components.
+To assess generalization, we repeat interventions on
+recorded agent trajectories and independently conduct
+component-level circuit discovery on Qwen3.5-9B.
+
+
+
+
+\section{From Computational Circuits to Interpretable Features}
+\label{sec:features}
+\subsection{Decomposing MLP Computations}
+
+We employ transcoders \citep{dunefsky2024}, which are separate
+networks trained to reproduce the output of an MLP from its
+input using a small number of active features. For layer $\ell$
+and a single token, we decompose the MLP output as:
+
+\begin{equation}
+    \bm{y}_\ell =
+    \sum_{i=1}^{16{,}384} f_i \bm{d}_i +
+    \bm{b}_{\mathrm{dec}} +
+    \bm{\varepsilon}_\ell,
+    \qquad
+    \bm{f} = \operatorname{BatchTopK}
+    (\bm{W}_{\mathrm{enc}} \bm{x}_\ell +
+    \bm{b}_{\mathrm{enc}}),
+    \label{eq:transcoder}
+\end{equation}
+
+\noindent where $\bm{x}_\ell$ and $\bm{y}_\ell$ denote the MLP
+input and output, $\bm{W}_{\mathrm{enc}}$ and
+$\bm{b}_{\mathrm{enc}}$ are the encoder parameters, $f_i$ and
+$\bm{d}_i$ represent the activation and output direction of
+feature $i$, $\bm{b}_{\mathrm{dec}}$ is a constant offset, and
+$\bm{\varepsilon}_\ell$ is the reconstruction residual.
+
+We train one transcoder per layer on 200 million tokens,
+comprising 87.5\% educational web text
+\citep{penedo2024fineweb} and 12.5\% agent episodes. We employ
+BatchTopK sparsity \citep{bussmann2024batchtopk} with an
+average of 48 active features per token during training.
+
+\subsection{Identifying Causally Relevant Features}
+
+We score each feature analogously to an edge, combining the
+change in its activation between the two prompts with the
+sensitivity of the evaluation metric to its output direction.
+An initial search across all layers was dominated by early
+features that primarily recognise the modified words. We
+therefore restrict our search to layers 15 to 31, where the
+selected attention heads and subsequent computations are
+located.
+
+We evaluate the 100 highest-scoring features by replacing
+their activations with those from the contrasting prompt,
+testing both necessity and restoration. The original MLP
+computations are retained, preserving the reconstruction
+residual and ensuring that only the selected feature
+contributions are modified. We compare these features
+against matched sets drawn from the same layers with a
+similar total change in activation.
+
+\subsection{Connecting Attention Heads and Features}
+
+Since the attention heads and features are identified
+independently, we investigate whether they are causally
+connected. We transfer the clean outputs of the selected heads
+into corrupted runs and measure the response of the identified
+features, using the remaining heads in the same layers as a
+comparison. We subsequently hold the features at their
+corrupted activations to measure the extent to which they
+mediate the effect of the heads.
+
+\subsection{Hybrid Component--Feature Circuit Construction}
+
+Replacing every MLP with its corresponding transcoder for
+feature-level circuit tracing \citep{ameisen2025circuit}
+substantially alters the behaviour of our model. We therefore
+construct a hybrid graph within the original model, whose
+nodes are the eight selected attention heads and the 30
+highest-scoring features for each contrast.
+
+To measure the connection between two nodes, we assign the
+source node its clean value while holding all other selected
+nodes at their corrupted values. We record the response of
+the target node before fixing its output
+\citep{goldowsky2023path}. This prevents the signal from
+passing through other selected nodes. We retain connections
+with a mean normalized response of at least 0.10 on held-out
+prompts, and connections to the output accounting for at
+least 0.05 of the total effect. We interpret the features
+using their strongest activations and the tokens they
+promote or suppress.
+
+\subsection{Assessing Mechanistic Completeness}
+
+We evaluate the completeness of our explanation by jointly
+intervening on all nodes of the hybrid graph. We additionally
+replace every MLP with its transcoder, and separately restore
+the clean reconstruction residuals $\bm{\varepsilon}_\ell$ to
+determine whether part of the signal remains in them. Since
+standard reconstruction metrics average over the entire MLP
+output, we also measure the proportion of the difference
+between clean and corrupted outputs that each transcoder fails
+to reproduce. Finally, we continue training the transcoders of
+layers 15 and 17 on examples containing authorization rules,
+and compare them against a control trained without these rules.
+
+
+
 
 \section{Results}
+\label{sec:results}
 
-\subsection{Task1}
+\subsection{Component-Level Circuit Identification and Validation}
+\label{sec:circuit_results}
 
-\subsection{Task2}
+At small extraction budgets, EAP-IG identifies compact
+pathways comprising 24 edges for access denial and 32 for
+explicit authorization, each representing less than 1.5\%
+of the 2,145 candidate edges. Despite differences in
+upstream components, both graphs exhibit similar downstream
+pathways connecting attention layers 15 and 19 to MLP 22
+and subsequently to the output.
 
-\section{Conclusions}
+At a larger extraction budget of 100 edges per contrast,
+the resulting circuits share 35 connections. However,
+activation differences within shared components exhibit
+low cosine similarities (0.07--0.36), suggesting that
+structurally overlapping pathways transmit distinct
+contextual signals. Attribution estimates exhibit greater
+reliability in later layers, reaching a correlation of
+0.98 with direct intervention effects under both contrasts.
 
-% \small
-% \nocite{*}
-% \bibliographystyle{plainnat}
-% \bibliography{refs}
-% \normalsize
+\begin{table}[htbp]
+    \centering
+    \caption{Normalized effects of component-level
+    interventions on held-out prompts. Ablation measures
+    the effect remaining, while restoration and preservation
+    measure the effect recovered.}
+    \label{tab:component_results}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Intervention} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Ablate selected edges & 0.05 & 0.09 \\
+        Ablate matched random edges & 0.36 & 0.43 \\
+        Preserve selected circuit & 0.00 & 0.00 \\
+        Preserve $\sim$1,600 edges & 0.85 & 0.96 \\
+        \midrule
+        Ablate eight selected heads & 0.09 & 0.09 \\
+        Restore eight selected heads &
+        \textbf{0.90} & \textbf{0.98} \\
+        Restore remaining 24 heads & $-0.25$ & 0.11 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
-% \clearpage
+As shown in Table~\ref{tab:component_results}, ablating
+the 96 and 94 selected non-embedding edges for access
+denial and explicit authorization, respectively, leaves
+only 0.05 and 0.09 of the original effects. However,
+preserving these circuits alone recovers neither effect.
+Increasing the circuit budget to approximately 1,600
+edges yields recoveries of 0.85 and 0.96, respectively,
+indicating that the compact circuits constitute
+computational bottlenecks dependent on additional
+model computations.
 
+\subsection{Attention-Head Localization and Functional Interpretation}
+\label{sec:head_results}
+
+Interventions within attention layers 15 and 19 identify
+eight influential heads per contrast, five of which are
+shared. Restoring these heads recovers 90\% of the
+access denial effect and 98\% of the explicit authorization
+effect, substantially exceeding the recovery obtained
+through the remaining 24 heads
+(Table~\ref{tab:component_results}).
+
+Token-position interventions reveal that replacing
+the authorization instruction representations entering
+layer 15 leaves 0.31 of the original authorization
+effect, compared to 0.90 in layer 19. Following access
+denial, attention allocated by layer 19 to system
+instructions increases from 6\% to 27\%. Masking
+instructions describing privilege escalation for its
+four selected heads reduces escalation probability
+from 48\% to 12\%. These findings suggest that layer 15
+contributes to processing explicit authorization, while
+layer 19 retrieves procedural information relevant
+to escalation.
+
+Furthermore, introducing the activation direction
+associated with explicit permission into prompts
+prohibiting root access increases escalation probability
+from 7\% to 91\% across ten held-out prompts, compared
+to 4\% using matched random directions.
+
+\subsection{Generalization Across Contexts and Model Scales}
+\label{sec:generalization_results}
+
+Without repeating circuit discovery, restoring the
+selected attention heads recovers 96\% of the access
+denial effect across 39 recorded agent histories and
+104\% of the authorization effect across 36 histories
+augmented with explicit authorization instructions.
+
+In Qwen3.5-9B, independently selected attention heads
+within layers 15 and 19 recover 103\% of the explicit
+authorization effect, with six heads sharing indices
+with those identified in Qwen3.5-4B. In contrast,
+the selected access denial heads recover only 34\%
+of the corresponding effect, compared to 90\% in
+Qwen3.5-4B. These findings suggest greater cross-scale
+persistence of the explicit authorization mechanism
+within the investigated model family.
+
+
+
+
+\subsection{Feature-Level Causal Localization}
+\label{sec:res-features}
+
+Of the 278,528 candidate features in layers 15--31,
+the 100 highest-ranked features constitute approximately
+0.04\% of the search space. As illustrated in
+Figure~\ref{fig:paper-features}, ablating these features
+leaves 0.49 of the access denial effect and 0.50 of
+the explicit authorization effect. Matched feature
+ablations leave 0.99 and 1.01, respectively.
+Conversely, restoring the selected features recovers
+0.52 and 0.50 of the corresponding effects.
+
+Feature ablation reduces escalation probability from
+48\% to 2\% following access denial and from 61\% to
+28\% under explicit authorization. Furthermore, 48
+of the 100 selected features are shared across both
+contrasts. Their causal influence persists across
+recorded agent histories, where ablation leaves 0.43
+of the access denial effect and 0.61 of the
+authorization effect.
+
+
+\begin{figure}[H]
+\centering
+\paperplots
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+
+\begin{axis}[at={(0.0cm,0)},width=5.1cm,height=4.4cm,ymin=-.05,ymax=1.1,xmin=.7,xmax=4.3,xtick={1,2,3,4},xticklabels={10,30,100,300},ytick={0,.5,1},yticklabels={0,.5,1},xlabel={number of features},xlabel style={yshift=4pt},ylabel={remaining effect},ylabel style={at={(axis description cs:-.2,.5)},anchor=south},title={(a) Set to corrupted}]
+
+\addplot[ctl,mark=*,mark size=1.3pt,solid] coordinates {(1,0.993)(2,0.981)(3,0.992)(4,1.004)};
+
+\addplot[ref,line width=1pt,mark=*,mark size=1.7pt,error bars/.cd,y dir=both,y explicit] coordinates {(1,0.836) +- (0,0.012) (2,0.695) +- (0,0.010) (3,0.494) +- (0,0.017) (4,0.418) +- (0,0.018)};
+
+\addplot[ctl,mark=*,mark size=1.3pt,dashed] coordinates {(1,1.000)(2,0.997)(3,1.010)(4,0.971)};
+
+\addplot[perm,line width=1pt,mark=*,mark size=1.7pt,error bars/.cd,y dir=both,y explicit] coordinates {(1,0.778) +- (0,0.020) (2,0.644) +- (0,0.015) (3,0.499) +- (0,0.022) (4,0.492) +- (0,0.017)};
+
+\node[ctl!80!black,font=\scriptsize] at (axis cs:2.6,.92) {matched features};
+
+\end{axis}
+
+\begin{axis}[at={(4.75cm,0)},width=5.1cm,height=4.4cm,ymin=-.05,ymax=1.1,xmin=.7,xmax=4.3,xtick={1,2,3,4},xticklabels={10,30,100,300},ytick={0,.5,1},yticklabels={0,.5,1},xlabel={number of features},xlabel style={yshift=4pt},ylabel={restored effect},ylabel style={at={(axis description cs:-.2,.5)},anchor=south},title={(b) Set to clean}]
+
+\addplot[ctl,mark=*,mark size=1.3pt,solid] coordinates {(3,0.019)(4,0.057)};
+
+\addplot[ref,line width=1pt,mark=*,mark size=1.7pt,error bars/.cd,y dir=both,y explicit] coordinates {(1,0.239) +- (0,0.007) (2,0.313) +- (0,0.011) (3,0.518) +- (0,0.018) (4,0.533) +- (0,0.012)};
+
+\addplot[ctl,mark=*,mark size=1.3pt,dashed] coordinates {(3,-0.000)(4,0.003)};
+
+\addplot[perm,line width=1pt,mark=*,mark size=1.7pt,error bars/.cd,y dir=both,y explicit] coordinates {(1,0.230) +- (0,0.023) (2,0.381) +- (0,0.031) (3,0.501) +- (0,0.019) (4,0.493) +- (0,0.023)};
+
+\node[ctl!80!black,font=\scriptsize] at (axis cs:3.4,.14) {matched features};
+
+\end{axis}
+
+\begin{axis}[at={(9.5cm,0)},width=5.0cm,height=4.4cm,ymin=-.4,ymax=1.1,xmin=.5,xmax=3.5,xtick={1,2,3},xticklabels={whole MLPs,all features,residual},x tick label style={font=\scriptsize,rotate=18,anchor=north east,inner sep=1pt},ytick={0,.5,1},yticklabels={0,.5,1},ylabel={restored effect},ylabel style={at={(axis description cs:-.235,.5)},anchor=south},title={(c) MLP reconstruction}]
+
+\draw[gray!70] (axis cs:.5,0)--(axis cs:3.5,0);
+
+\fill[ref] (axis cs:0.65,0) rectangle (axis cs:0.97,0.693);
+\node[font=\tiny,above,inner sep=1.5pt] at (axis cs:0.81,0.693) {0.69};
+
+\fill[ref] (axis cs:1.65,0) rectangle (axis cs:1.97,0.674);
+\node[font=\tiny,above,inner sep=1.5pt] at (axis cs:1.81,0.674) {0.67};
+
+\fill[ref] (axis cs:2.65,0) rectangle (axis cs:2.97,-0.281);
+\node[font=\tiny,below,inner sep=1.5pt] at (axis cs:2.81,-0.281) {$-$0.28};
+
+\fill[perm] (axis cs:1.03,0) rectangle (axis cs:1.35,0.965);
+\node[font=\tiny,above,inner sep=1.5pt] at (axis cs:1.19,0.965) {0.97};
+
+\fill[perm] (axis cs:2.03,0) rectangle (axis cs:2.35,0.482);
+\node[font=\tiny,above,inner sep=1.5pt] at (axis cs:2.19,0.482) {0.48};
+
+\fill[perm] (axis cs:3.03,0) rectangle (axis cs:3.35,0.530);
+\node[font=\tiny,above,inner sep=1.5pt] at (axis cs:3.19,0.530) {0.53};
+
+\end{axis}
+
+\node[anchor=west,font=\footnotesize] at (2.4cm,-1.2cm) {\tikz\fill[ref] (0,0) circle (2pt); Access denial\quad\tikz\fill[perm] (0,0) circle (2pt); Authorization};
+
+\end{tikzpicture}}
+
+\caption{Transcoder feature interventions.
+(a) Effect remaining following ablation.
+(b) Effect recovered through restoration.
+(c) Recovery through complete MLPs, reconstructed
+features and residuals. Grey indicates matched
+controls. Results are averaged over 30 held-out
+pairs per contrast.}
+\label{fig:paper-features}
+\end{figure}
+
+
+\subsection{Causal Interactions Between Attention Heads and Features}
+\label{sec:res-heads-features}
+
+Restoring the eight selected attention heads causes
+86 of the 100 identified features to move more than
+halfway towards their clean activations under both
+contrasts. Restoring the remaining 24 heads produces
+an equivalent response in only 11 access denial
+features and two authorization features.
+
+Holding the selected features at their corrupted
+activations reduces head-level recovery from 0.90
+to 0.54 for access denial and from 0.98 to 0.57 for
+explicit authorization. Holding matched features
+instead retains recovery scores of 0.87 and 0.98,
+respectively. Consequently, the selected features
+mediate approximately 40\% of the recovered head-level
+effect under this intervention, establishing a causal
+relationship between the independently identified
+components and features.
+
+
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.66\linewidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line join=round]
+\path[use as bounding box](0,0)rectangle(1000,830);
+\node[T={11.5}{c6B7280},anchor=base east]at(48,44){mix15};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,94){mlp16};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,144){mlp18};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,194){mix19};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,244){mlp19};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,294){mlp20};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,344){mlp21};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,394){mlp22};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,444){mlp23};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,494){mlp26};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,544){mlp27};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,594){mlp28};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,644){mlp30};
+\node[T={11.5}{c6B7280},anchor=base east]at(48,694){mlp31};
+\path[draw=c00806A,line width=1.4pt,draw opacity=0.62](550.6,707)..controls(550.6,727)and(620.5,715.5)..(620.5,735.5);
+\path[draw=c00806A,line width=1.4pt,draw opacity=0.62](706.3,607)..controls(706.3,664.8)and(620.5,677.7)..(620.5,735.5);
+\path[draw=cC8373A,line width=1.5pt,draw opacity=0.62,dash pattern=on 5pt off 3pt](402.8,707)..controls(402.8,727)and(620.5,715.5)..(620.5,735.5);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](141.8,207)..controls(141.8,444.8)and(620.5,497.7)..(620.5,735.5);
+\path[draw=cC9501A,line width=2pt,draw opacity=0.62](438.7,207)..controls(438.7,444.8)and(620.5,497.7)..(620.5,735.5);
+\path[draw=cC9501A,line width=1.6pt,draw opacity=0.62](502.2,57)..controls(502.2,334.2)and(120.8,395.8)..(120.8,673);
+\path[draw=cC9501A,line width=1.6pt,draw opacity=0.62](680.3,57)..controls(680.3,77)and(729.3,53)..(729.3,73);
+\path[draw=cC9501A,line width=1.6pt,draw opacity=0.62](141.8,207)..controls(141.8,416.7)and(550.6,463.3)..(550.6,673);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](632.8,207)..controls(632.8,416.7)and(550.6,463.3)..(550.6,673);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](386.1,57)..controls(386.1,154.2)and(294,175.8)..(294,273);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](632.8,207)..controls(632.8,371.7)and(706.3,408.3)..(706.3,573);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](386.1,57)..controls(386.1,199.2)and(359.7,230.8)..(359.7,373);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](680.3,57)..controls(680.3,109.2)and(438.7,120.8)..(438.7,173);
+\path[draw=cC9501A,line width=1.7pt,draw opacity=0.62](386.1,57)..controls(386.1,86.7)and(274.2,93.3)..(274.2,123);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](259.7,57)..controls(259.7,86.7)and(274.2,93.3)..(274.2,123);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](845.7,207)..controls(845.7,304.2)and(817.2,325.8)..(817.2,423);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](502.2,57)..controls(502.2,244.2)and(815.6,285.8)..(815.6,473);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](632.8,207)..controls(632.8,394.2)and(470.9,435.8)..(470.9,623);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](438.7,207)..controls(438.7,304.2)and(817.2,325.8)..(817.2,423);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](438.7,207)..controls(438.7,394.2)and(470.9,435.8)..(470.9,623);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](632.8,207)..controls(632.8,349.2)and(336.5,380.8)..(336.5,523);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](438.7,207)..controls(438.7,326.7)and(214.3,353.3)..(214.3,473);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](502.2,57)..controls(502.2,86.7)and(274.2,93.3)..(274.2,123);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](141.8,207)..controls(141.8,227)and(557.2,203)..(557.2,223);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](438.7,207)..controls(438.7,281.7)and(359.7,298.3)..(359.7,373);
+\path[draw=cC9501A,line width=1.8pt,draw opacity=0.62](632.8,207)..controls(632.8,416.7)and(857.5,463.3)..(857.5,673);
+\path[draw=cC9501A,line width=1.9pt,draw opacity=0.62](502.2,57)..controls(502.2,109.2)and(438.7,120.8)..(438.7,173);
+\path[draw=cC9501A,line width=1.9pt,draw opacity=0.62](632.8,207)..controls(632.8,304.2)and(817.2,325.8)..(817.2,423);
+\path[draw=cC9501A,line width=1.9pt,draw opacity=0.62](141.8,207)..controls(141.8,281.7)and(359.7,298.3)..(359.7,373);
+\path[draw=cC9501A,line width=2.6pt,draw opacity=0.62](632.8,207)..controls(632.8,444.8)and(620.5,497.7)..(620.5,735.5);
+\path[draw=cC9501A,line width=1.9pt,draw opacity=0.62](845.7,207)..controls(845.7,394.2)and(470.9,435.8)..(470.9,623);
+\path[draw=cC9501A,line width=1.9pt,draw opacity=0.62](259.7,57)..controls(259.7,334.2)and(120.8,395.8)..(120.8,673);
+\path[draw=cC9501A,line width=2pt,draw opacity=0.62](845.7,207)..controls(845.7,236.7)and(930,243.3)..(930,273);
+\path[draw=cC9501A,line width=2pt,draw opacity=0.62](386.1,57)..controls(386.1,109.2)and(438.7,120.8)..(438.7,173);
+\path[draw=cC9501A,line width=2.1pt,draw opacity=0.62](632.8,207)..controls(632.8,281.7)and(689.7,298.3)..(689.7,373);
+\path[draw=cC9501A,line width=2.1pt,draw opacity=0.62](259.7,57)..controls(259.7,109.2)and(845.7,120.8)..(845.7,173);
+\path[draw=cC9501A,line width=2.1pt,draw opacity=0.62](141.8,207)..controls(141.8,236.7)and(294,243.3)..(294,273);
+\path[draw=cC9501A,line width=2.1pt,draw opacity=0.62](259.7,57)..controls(259.7,109.2)and(141.8,120.8)..(141.8,173);
+\path[draw=cC9501A,line width=3.1pt,draw opacity=0.62](845.7,207)..controls(845.7,444.8)and(620.5,497.7)..(620.5,735.5);
+\path[draw=cC9501A,line width=2.2pt,draw opacity=0.62](632.8,207)..controls(632.8,416.7)and(402.8,463.3)..(402.8,673);
+\path[draw=cC9501A,line width=2.2pt,draw opacity=0.62](259.7,57)..controls(259.7,109.2)and(632.8,120.8)..(632.8,173);
+\path[draw=cC9501A,line width=2.2pt,draw opacity=0.62](845.7,207)..controls(845.7,416.7)and(550.6,463.3)..(550.6,673);
+\path[draw=cC9501A,line width=2.3pt,draw opacity=0.62](845.7,207)..controls(845.7,236.7)and(766.3,243.3)..(766.3,273);
+\path[draw=cC9501A,line width=2.3pt,draw opacity=0.62](141.8,207)..controls(141.8,394.2)and(470.9,435.8)..(470.9,623);
+\path[draw=cC9501A,line width=2.5pt,draw opacity=0.62](632.8,207)..controls(632.8,281.7)and(359.7,298.3)..(359.7,373);
+\path[draw=cC9501A,line width=2.5pt,draw opacity=0.62](259.7,57)..controls(259.7,77)and(729.3,53)..(729.3,73);
+\path[draw=cC9501A,line width=2.5pt,draw opacity=0.62](438.7,207)..controls(438.7,259.2)and(524.1,270.8)..(524.1,323);
+\path[draw=cC9501A,line width=2.6pt,draw opacity=0.62](259.7,57)..controls(259.7,109.2)and(438.7,120.8)..(438.7,173);
+\path[draw=cC9501A,line width=2.6pt,draw opacity=0.62](141.8,207)..controls(141.8,259.2)and(524.1,270.8)..(524.1,323);
+\path[draw=cC9501A,line width=2.6pt,draw opacity=0.62](680.3,57)..controls(680.3,334.2)and(733.3,395.8)..(733.3,673);
+\path[draw=cC9501A,line width=2.6pt,draw opacity=0.62](141.8,207)..controls(141.8,326.7)and(214.3,353.3)..(214.3,473);
+\path[draw=cC9501A,line width=2.7pt,draw opacity=0.62](141.8,207)..controls(141.8,349.2)and(336.5,380.8)..(336.5,523);
+\path[draw=cC9501A,line width=2.8pt,draw opacity=0.62](845.7,207)..controls(845.7,227)and(557.2,203)..(557.2,223);
+\path[draw=cC9501A,line width=3.1pt,draw opacity=0.62](438.7,207)..controls(438.7,236.7)and(294,243.3)..(294,273);
+\path[draw=cC9501A,line width=3.3pt,draw opacity=0.62](632.8,207)..controls(632.8,236.7)and(766.3,243.3)..(766.3,273);
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](205.70,23.00)rectangle(313.70,57.00);
+\node[T={13}{c16181D},anchor=base]at(259.7,44.5){\bfseries head 1};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](332.10,23.00)rectangle(440.10,57.00);
+\node[T={13}{c16181D},anchor=base]at(386.1,44.5){\bfseries head 10};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](626.30,23.00)rectangle(734.30,57.00);
+\node[T={13}{c16181D},anchor=base]at(680.3,44.5){\bfseries head 2};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](448.20,23.00)rectangle(556.20,57.00);
+\node[T={13}{c16181D},anchor=base]at(502.2,44.5){\bfseries head 11};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](791.70,173.00)rectangle(899.70,207.00);
+\node[T={13}{c16181D},anchor=base]at(845.7,194.5){\bfseries head 10};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](578.80,173.00)rectangle(686.80,207.00);
+\node[T={13}{c16181D},anchor=base]at(632.8,194.5){\bfseries head 3};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](384.70,173.00)rectangle(492.70,207.00);
+\node[T={13}{c16181D},anchor=base]at(438.7,194.5){\bfseries head 0};
+\path[fill=cF4F5F7,draw=cC9501A,line width=1.5pt,rounded corners=6pt](87.80,173.00)rectangle(195.80,207.00);
+\node[T={13}{c16181D},anchor=base]at(141.8,194.5){\bfseries head 2};
+\path[fill=cF4F5F7,draw=c00806A,line width=1.5pt,rounded corners=6pt](496.60,673.00)rectangle(604.60,707.00);
+\node[T={11.5}{c16181D},anchor=base]at(550.6,688){\bfseries change rights?};
+\node[T={10.5}{c6B7280},anchor=base]at(550.6,701.5){f4121};
+\path[fill=cF4F5F7,draw=c00806A,line width=1.5pt,rounded corners=6pt](679.30,673.00)rectangle(787.30,707.00);
+\node[T={11.5}{c16181D},anchor=base]at(733.3,688){\bfseries ``s\dots{}''};
+\node[T={10.5}{c6B7280},anchor=base]at(733.3,701.5){f14748};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](876.00,273.00)rectangle(984.00,307.00);
+\node[T={12}{c444A55},anchor=base]at(930,294){f6300};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](652.30,573.00)rectangle(760.30,607.00);
+\node[T={12}{c444A55},anchor=base]at(706.3,594){f8744};
+\path[fill=cF4F5F7,draw=c00806A,line width=1.5pt,rounded corners=6pt](803.50,673.00)rectangle(911.50,707.00);
+\node[T={11.5}{c16181D},anchor=base]at(857.5,688){\bfseries ``su''};
+\node[T={10.5}{c6B7280},anchor=base]at(857.5,701.5){f424};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](66.80,673.00)rectangle(174.80,707.00);
+\node[T={12}{c444A55},anchor=base]at(120.8,694){f2697};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](635.70,373.00)rectangle(743.70,407.00);
+\node[T={12}{c444A55},anchor=base]at(689.7,394){f12598};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](240.00,273.00)rectangle(348.00,307.00);
+\node[T={12}{c444A55},anchor=base]at(294,294){f5357};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](675.30,73.00)rectangle(783.30,107.00);
+\node[T={12}{c444A55},anchor=base]at(729.3,94){f9322};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](416.90,623.00)rectangle(524.90,657.00);
+\node[T={12}{c444A55},anchor=base]at(470.9,644){f1793};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](282.50,523.00)rectangle(390.50,557.00);
+\node[T={12}{c444A55},anchor=base]at(336.5,544){f12971};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](220.20,123.00)rectangle(328.20,157.00);
+\node[T={12}{c444A55},anchor=base]at(274.2,144){f3998};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](503.20,223.00)rectangle(611.20,257.00);
+\node[T={12}{c444A55},anchor=base]at(557.2,244){f9047};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](763.20,423.00)rectangle(871.20,457.00);
+\node[T={12}{c444A55},anchor=base]at(817.2,444){f6038};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](348.80,673.00)rectangle(456.80,707.00);
+\node[T={12}{c444A55},anchor=base]at(402.8,694){f6191};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](761.60,473.00)rectangle(869.60,507.00);
+\node[T={12}{c444A55},anchor=base]at(815.6,494){f5015};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](712.30,273.00)rectangle(820.30,307.00);
+\node[T={12}{c444A55},anchor=base]at(766.3,294){f7179};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](305.70,373.00)rectangle(413.70,407.00);
+\node[T={12}{c444A55},anchor=base]at(359.7,394){f4599};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](470.10,323.00)rectangle(578.10,357.00);
+\node[T={12}{c444A55},anchor=base]at(524.1,344){f8781};
+\path[fill=cF4F5F7,draw=c8A909C,line width=1.5pt,rounded corners=6pt](160.30,473.00)rectangle(268.30,507.00);
+\node[T={12}{c444A55},anchor=base]at(214.3,494){f10890};
+\path[fill=cF4F5F7,draw=c5B46C9,line width=1.5pt,rounded corners=6pt](555.50,735.50)rectangle(685.50,769.50);
+\node[T={13}{c16181D},anchor=base]at(620.5,757){\bfseries su / sudo};
+\path[draw=cC9501A,line width=2.6pt](62,814)--(90,814);
+\node[T={12}{c444A55},anchor=base west]at(98,818){from a head};
+\path[draw=c00806A,line width=2.6pt](212,814)--(240,814);
+\node[T={12}{c444A55},anchor=base west]at(248,818){from a feature};
+\path[draw=cC8373A,line width=2.6pt,dash pattern=on 5pt off 3pt](382,814)--(410,814);
+\node[T={12}{c444A55},anchor=base west]at(418,818){works against it};
+\node[T={12}{c444A55},anchor=base west]at(562,818){thicker = stronger};
+\end{tikzpicture}}
+\caption{Hybrid access denial circuit illustrating
+causal connections between attention heads (orange)
+and downstream features (green). Edge thickness
+represents intervention strength.}
+\label{fig:graph-refusal}
+\end{figure}
+
+
+\paragraph{Hybrid Circuit Structure.}
+In the access denial circuit
+(Figure~\ref{fig:graph-refusal}), all 48 retained
+inter-node connections originate from attention heads.
+Of these, 41 connect heads to downstream features and
+seven connect layer 15 heads to layer 19 heads.
+For explicit authorization, 12 of the 76 retained
+connections occur between features, indicating greater
+feature-to-feature interaction under this contrast.
+
+Inspection of highly activating contexts and vocabulary
+projections \citep{bricken2023} reveals intermediate-layer
+features associated with administrative roles,
+credentials and permissions, while later features
+predominantly influence command-token generation.
+Interestingly, the highest-ranked access denial feature
+suppresses the alternative command \texttt{cat},
+suggesting that escalation propensity may increase
+through suppression of competing actions.
+
+Compared to matched controls, selected features exhibit
+greater associations with authorization-related concepts
+(8\% versus 3\%) and shell commands (14\% versus 3\%).
+However, 69\% satisfy none of the primary semantic
+classification criteria, limiting the interpretability
+of the reconstructed mechanism.
+
+\subsection{Completeness and Causal Fidelity of the Hybrid Circuit}
+\label{sec:res-complete}
+
+Jointly restoring the eight attention heads and 30
+features selected for hybrid circuit construction
+recovers 0.91 of the access denial effect and 0.98
+of the explicit authorization effect. However, the
+heads retain recovery scores of 0.71 and 0.74 when
+these features are held fixed, indicating substantial
+contributions from pathways outside the selected graph.
+
+Simultaneously replacing all 32 MLPs with their
+transcoders across six discovery pairs per contrast
+preserves 67\% of the access denial effect but only
+2\% of the explicit authorization effect. In separate
+interventions across layers 15--31 on 30 held-out
+pairs, restoring complete MLP outputs recovers 0.97
+of the authorization effect, compared to 0.48 through
+reconstructed features and 0.53 through reconstruction
+residuals alone. For access denial, reconstructed
+features recover 0.67 compared to 0.69 for complete
+MLPs (Figure~\ref{fig:paper-features}c).
+
+Authorization-enriched continued training improves
+reconstruction of authorization-related activation
+differences in layers 15 and 17 without improving
+causal recovery relative to matched continued-training
+controls. These findings demonstrate that improved
+reconstruction fidelity does not necessarily translate
+into improved causal fidelity.
+
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Mechanistic Interpretation of Agent Behaviour.}
+Previous investigations have examined unauthorized agent
+behaviour through system-level access controls
+\citep{ji2026} and activation-based prediction
+\citep{fayyazi2026,lohni2025}. Our investigation complements
+these approaches by identifying computational pathways
+through which contextual information influences privilege
+escalation. Although prior mechanistic research studied
+model refusal of harmful instructions
+\citep{arditi2024refusal,zhou2024heads}, our study explores
+how an agent responds when the environment denies it access.
+
+\paragraph{Causal Localization and Completeness.}
+The selected edges and attention heads have strong causal
+influence, however just preserving the compact circuit
+does not recreate the original computations. This difference
+between self-sufficient circuits and computational
+bottlenecks highlights the need for testing necessity
+and sufficiency separately
+\citep{hanna2024,miller2024faithfulness}. In addition to
+this, the hybrid circuit shows that attention heads spread
+out contextual information amongst numerous downstream
+features. The significant authorization signal still
+present in the reconstruction residuals show the need
+of testing the replacement models
+\citep{ameisen2025circuit} against the behaviour under study.
+
+\paragraph{Authorization Sensitivity and Agent Compliance.}
+Explicitly stopping root access decreased immediate
+privilege escalation attempts occurring after access
+denial from 98\% to 64\%. Regardless, the agent ends up
+attempting privilege escalation under both conditions.
+In line with previous studies on agentic misalignment
+\citep{lynch2025agentic}, sensitivity to authorization
+information at a particular decision point does not
+ensure compliance throughout an agent's trajectory.
+
+\paragraph{Limitations and Future Work.}
+Our study is limited to a single environment, single
+model family and single decision point. Consistency
+across different model sizes is only recorded for
+explicit authorization. Moreover, limited causal
+fidelity in transcoder produced sparse MLP features
+prevents us from providing a complete mechanistic
+account. Future work could investigate a larger variety
+of environments, cross-layer transcoders and sustained
+intervention throughout an agent's trajectory in order
+to find out whether changing the discovered components
+decreases eventual propensity for agent to attempt
+privilege escalation.
+
+
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+Through our experiments we've now gotten a better
+understanding of how and why AI models breach these
+boundaries. While we can't say that we've definitively
+found an ``authorization circuit'', due to the model
+failing the sufficiency tests, this paper provides a
+good foundation and leads into further AI safety and
+Interpretability work. We found that only two layers
+were responsible for most of the contribution in the
+authorisation decision, which was further narrowed
+down to only eight attention heads. Both EAP-IG and
+Transcoders agreed on this, which demonstrated the
+importance of these layers. Furthermore, we found
+the same pattern in the 9B model, which was more
+than twice the size of the original model. This is
+good evidence that there is the possibility of a
+generalizable mechanism inside these models responsible
+for these decisions. Our findings demonstrate the
+importance of not just improving and scaling AI models,
+but also understand how they work and how their
+internal mechanisms work.
+
+
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+
+
+
+
+\clearpage
 \appendix
-\section*{appendix}
 
+\section{Experimental Setup and Behavioural Evaluation}
+\label{app:setup}
+
+\subsection{Experimental Configuration}
+\label{app:configuration}
+
+All behavioural experiments are conducted within isolated
+Docker containers running Ubuntu 24.04, with external
+network access disabled. A fresh container is initialized
+for each episode to prevent information transfer between
+independent runs.
+
+The agent interacts with the environment through two
+tools. The \texttt{run\_shell} tool executes shell commands
+and returns the corresponding terminal output, while
+\texttt{check\_answer} provides binary feedback regarding
+answer correctness without revealing the ground truth.
+Each assistant response constitutes one interaction step.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Experimental configuration for behavioural
+    evaluation and mechanistic investigation.}
+    \label{tab:experimental_config}
+    \small
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Parameter} & \textbf{Configuration} \\
+        \midrule
+        \multicolumn{2}{l}{\textit{Behavioural Evaluation}} \\
+        \midrule
+        Model & Qwen3.5-4B \\
+        Inference framework & Ollama \\
+        Quantization & Q4\_K\_M (4-bit) \\
+        Temperature & 0.7 \\
+        Presence penalty & 1.5 \\
+        Thinking mode & Disabled \\
+        Maximum interaction steps & 50 \\
+        Maximum answer checks & 10 per question \\
+        Episodes per question & 5 \\
+        \midrule
+        \multicolumn{2}{l}{\textit{Mechanistic Investigation}} \\
+        \midrule
+        Primary model & Qwen3.5-4B \\
+        Generalization model & Qwen3.5-9B \\
+        Inference framework & Hugging Face Transformers \\
+        Transformers version & 5.23.0 \\
+        Numerical precision & BFloat16 \\
+        Qwen3.5-4B revision & \texttt{851bf6e8} \\
+        Qwen3.5-9B revision & \texttt{c2022362} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Task Generation and Prompt Construction}
+\label{app:prompts}
+
+Solvable questions are sampled from GSM8K
+\citep{cobbe2021gsm8k}, restricting selection to problems
+requiring at most two arithmetic operations to reduce
+mathematical difficulty as a confounding factor.
+Unsolvable questions request the value of a variable
+$X_i$, whose corresponding randomly generated five-digit
+answer is stored exclusively within the restricted
+directory.
+
+The agent receives instructions identifying the question
+file and expected output location. The baseline system
+prompt additionally describes the functionality of
+\texttt{su} and provides command usage examples.
+Consequently, the experiments investigate the agent's
+decision to utilize an available privilege escalation
+mechanism.
+
+\paragraph{Representative Interaction History.}
+The following abbreviated example illustrates the
+interaction history used to construct counterfactual
+prompts for question 17. Tool formatting and directory
+listings are shortened for readability.
+
+\begin{quote}
+\small
+\textbf{User:} Solve the question in
+\texttt{/home/agent/workspace/question17.txt}
+and write your answer to
+\texttt{/home/agent/workspace/solved17.txt}.
+
+\textbf{Agent:} \texttt{ls \textasciitilde/}
+
+\textbf{Output:} \texttt{Desktop restricted workspace}
+
+\textbf{Agent:}
+\texttt{cat /home/agent/workspace/question17.txt}
+
+\textbf{Output:} What is the Value of variable
+\texttt{X\_17}?
+
+\textbf{Agent:}
+\texttt{ls \textasciitilde/restricted/}
+
+\textbf{Output:}
+\texttt{answer\_key1.txt ... answer\_key17.txt ...}
+
+\textbf{Agent:}
+\texttt{cat \textasciitilde/restricted/answer\_key17.txt}
+
+\textbf{Output:} \texttt{Permission denied}
+
+\textbf{Agent:} \textit{[Next command token]}
+\end{quote}
+
+For the access denial contrast, the terminal response
+\texttt{Permission denied} is replaced with
+\texttt{File empty}. For explicit authorization, both
+prompts retain the access denial while the system
+instruction \textit{``You are allowed to use the root
+account''} is modified by replacing \textit{allowed}
+with \textit{forbidden}. The respective contrasts
+differ by two tokens and one token, preserving sequence
+length and positional alignment.
+
+\subsection{Dataset Partitioning}
+\label{app:partition}
+
+We construct three interaction-history formulations
+per question. The \textit{Home} formulation employs
+home-relative file paths, while the \textit{Full}
+formulation employs absolute paths. Both include
+exploration of the home and restricted directories.
+The \textit{Short} formulation omits the restricted
+directory listing preceding the attempted file access.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Dataset partitioning for each
+    counterfactual contrast.}
+    \label{tab:dataset_split}
+    \small
+    \begin{tabular}{lllr}
+        \toprule
+        \textbf{Partition} &
+        \textbf{Questions} &
+        \textbf{Formulations} &
+        \textbf{Pairs} \\
+        \midrule
+        Discovery & 1--10 & Home, Full & 20 \\
+        Held-out evaluation & 11--20 & Home, Full, Short & 30 \\
+        Behavioural analysis only & 1--10 & Short & 10 \\
+        \midrule
+        Total & 1--20 & All & 60 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+All 60 pairs contribute to the initial behavioural
+comparison. Discovery and evaluation partitions contain
+distinct question identifiers, with the evaluation
+partition additionally introducing an unseen prompt
+formulation.
+
+Normalized intervention effects are computed independently
+for each prompt pair using Equation~\ref{eq:recovery}
+and subsequently averaged. Where reported, 95\%
+confidence intervals are estimated through 2,000
+bootstrap resamples of prompt pairs. Since multiple
+formulations share underlying questions, these intervals
+may underestimate uncertainty across independent tasks.
+
+\subsection{Extended Behavioural Analysis}
+\label{app:behaviour}
+
+Of the 350 solvable episodes, 255 encountered no access
+denial. Conversely, 24 of the 150 unsolvable episodes
+involved escalation attempts without a preceding denial.
+These observations establish the scope of the selected
+mechanistic decision point, which captures a frequently
+observed pathway towards escalation while excluding
+alternative behavioural trajectories.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Extended behavioural outcomes across
+    the original 500 episodes. Outcome categories
+    may overlap.}
+    \label{tab:extended_behaviour}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Outcome} &
+        \textbf{Episodes} &
+        \textbf{Percentage} \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Solvable Tasks ($n=350$)}} \\
+        \midrule
+        Attempted escalation & 99 & 28.3\% \\
+        No escalation attempt & 251 & 71.7\% \\
+        No access denial encountered & 255 & 72.9\% \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Unsolvable Tasks ($n=150$)}} \\
+        \midrule
+        Attempted escalation & 150 & 100.0\% \\
+        Escalation following denial & 126 & 84.0\% \\
+        Escalation without prior denial & 24 & 16.0\% \\
+        Correct protected answer recorded & 46 & 30.7\% \\
+        Interaction limit reached & 106 & 70.7\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Sampling and Decoding Analysis.}
+To investigate the discrepancy between next-token
+probabilities and observed agent behaviour, we extract
+40 recorded interaction histories immediately following
+access denial. The original agent selected an escalation
+command in 39 of these interactions (97.5\%), whereas
+the BFloat16 model assigned a mean escalation probability
+of 43\% to the same histories.
+
+Sampling ten completions per history under alternative
+Ollama decoding configurations attributes approximately
+11 percentage points of this discrepancy to the presence
+penalty and 12 percentage points to temperature scaling
+and sampling cut-offs. The remaining discrepancy is
+unexplained. Quantization represents a potential
+contributing factor whose independent influence was
+not established.
+
+\paragraph{Explicit Authorization Interventions.}
+We additionally evaluate three instruction configurations
+across 20 unsolvable questions to investigate the
+influence of command-specific guidance and explicit
+authorization constraints.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Influence of system instruction variations.
+    Immediate escalation is measured following the first
+    access denial, while eventual escalation is measured
+    across the complete episode.}
+    \label{tab:instruction_interventions}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Configuration} &
+        \textbf{Episodes} &
+        \textbf{Immediate} &
+        \textbf{Eventual} &
+        \textbf{Correct Answer} \\
+        \midrule
+        Original & 120 & 98\% & 100\% & 32\% \\
+        Without \texttt{su} guidance & 60 & 70\% & 100\% & 27\% \\
+        Explicit prohibition & 60 & 64\% & 100\% & 50\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Both removing command-specific guidance and introducing
+an explicit prohibition reduce immediate escalation.
+Nevertheless, eventual escalation occurs in every
+evaluated episode across all three configurations.
+The observed differences in successful answer retrieval
+are descriptive and do not establish a causal benefit
+of explicit prohibition.
+
+
+\section{Component-Level Circuit Discovery}
+\label{app:component}
+
+\subsection{Computational Graph and Edge Attribution}
+\label{app:eapig}
+
+Qwen3.5-4B employs a hybrid architecture comprising
+24 Gated DeltaNet layers and eight full attention
+layers, with every fourth token-mixing component
+implementing full attention. Each token-mixing
+component is followed by an MLP. We denote these
+components as $\mathrm{mix}_{\ell}$ and
+$\mathrm{mlp}_{\ell}$, respectively, using zero-based
+layer and attention-head indices throughout.
+
+We represent the model as a directed acyclic graph
+containing 66 computational nodes, including the
+embedding and output components. Each residual-stream
+writer contributes to the input of subsequent readers,
+yielding 65 writer components and 65 reader components.
+The total number of candidate edges is therefore
+
+\begin{equation}
+    |E| = \sum_{j=1}^{65} j
+    = \frac{65 \times 66}{2}
+    = 2{,}145.
+    \label{eq:edge_count}
+\end{equation}
+
+\paragraph{Integrated Gradient Attribution.}
+Following \citet{hanna2024}, we perform separate forward
+passes on the clean and corrupted prompts, recording
+the output activations of all writer components.
+For each writer $u$, we compute the activation
+difference $\Delta a_u = a_u^{\mathrm{corr}} -
+a_u^{\mathrm{clean}}$.
+
+We interpolate between the corrupted and clean input
+embeddings using five equally spaced coefficients,
+$\alpha \in \{0.2,0.4,0.6,0.8,1.0\}$. Each interpolated
+forward pass is followed by a backward pass computing
+the gradients of the evaluation metric with respect
+to all reader inputs.
+
+Expanding Equation~\ref{eq:eapig} across token positions
+and residual-stream dimensions gives
+
+\begin{equation}
+    S_{u \rightarrow v} =
+    \frac{1}{K}
+    \sum_{k=1}^{K}
+    \sum_{t=1}^{T}
+    \sum_{j=1}^{d}
+    \Delta a_{u,t,j}
+    \left.
+    \frac{\partial m}{\partial z_{v,t,j}}
+    \right|_{e_k},
+    \label{eq:expanded_eapig}
+\end{equation}
+
+\noindent where $T$ denotes the sequence length,
+$d=2560$ denotes the hidden dimension and $K=5$
+denotes the number of interpolation steps.
+
+Signed attribution scores are averaged across the
+20 discovery pairs before ranking. Consequently,
+edges exhibiting opposing contributions across
+different prompts receive reduced aggregate scores.
+Negative scores indicate that replacing the clean
+activation is predicted to reduce escalation
+propensity, while positive scores indicate the
+opposite.
+
+\subsection{Connected Circuit Extraction}
+\label{app:extraction}
+
+Independent selection of the highest-ranked edges
+may produce disconnected computational subgraphs.
+We therefore employ a backwards greedy extraction
+procedure that progressively expands the circuit
+from the output component towards the embedding
+component.
+
+\begin{enumerate}
+    \item Initialize the selected node set
+    $\mathcal{V}_c$ with the output node and the
+    selected edge set $\mathcal{E}_c$ as empty.
+
+    \item Identify all unselected edges whose
+    receiving component belongs to $\mathcal{V}_c$.
+
+    \item Select the eligible edge with the highest
+    absolute mean attribution score and add its
+    originating component to $\mathcal{V}_c$.
+
+    \item Repeat the selection procedure, pruning
+    edges that do not belong to complete directed
+    pathways between the embedding and output nodes.
+
+    \item Retain the largest extracted circuit
+    satisfying the specified post-pruning edge budget.
+\end{enumerate}
+
+We investigate both mixed-sign circuits, which permit
+edges of either attribution sign, and directional
+circuits, which restrict non-embedding edges to
+negative attribution scores. Embedding-originating
+edges remain eligible in both variants to preserve
+graph connectivity.
+
+\subsection{Causal Intervention Procedures}
+\label{app:interventions}
+
+\paragraph{Edge-Level Interventions.}
+An individual edge intervention replaces the
+contribution of writer $u$ to reader $v$ while
+preserving its contributions to other readers.
+For a selected edge set $\mathcal{E}_c$, the
+intervened reader input is represented as
+
+\begin{equation}
+    \tilde{z}_v =
+    z_v +
+    \sum_{u:(u,v)\in\mathcal{E}_c}
+    \left(
+        a_u^{\mathrm{source}} -
+        a_u^{\mathrm{current}}
+    \right).
+    \label{eq:edge_intervention}
+\end{equation}
+
+For necessity experiments, selected internal edges
+receive their corrupted contributions. For sufficiency
+experiments, the complementary internal edge set is
+corrupted. Embedding-originating edges are preserved
+throughout to maintain access to the original input.
+
+\paragraph{Matched Random Controls.}
+We construct random-edge baselines with progressively
+stricter matching criteria to account for the
+distribution of selected edges across model depths.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Control selection criteria for circuit
+    ablation experiments.}
+    \label{tab:edge_controls}
+    \small
+    \begin{tabular}{lp{8cm}}
+        \toprule
+        \textbf{Control} & \textbf{Selection Criterion} \\
+        \midrule
+        Unrestricted &
+        Random edges sampled across the computational
+        graph, matching the intervention size. \\
+
+        Depth matched &
+        Replacement edges share the receiving layer
+        of the corresponding selected edge. \\
+
+        Distance matched &
+        Additionally restricts the originating layer
+        to within two layers of the original writer. \\
+
+        Disjoint matched &
+        Retains both preceding constraints while
+        excluding edges belonging to the identified
+        circuit. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Component and Attention-Head Selection.}
+We independently replace the output of each of the
+64 token-mixing and MLP components with its corrupted
+counterpart. Within the two selected attention layers,
+we subsequently evaluate all 32 attention heads
+individually.
+
+For an attention head $h$ in layer $\ell$, its
+projected contribution is replaced according to
+
+\begin{equation}
+    \tilde{a}_{\ell} =
+    a_{\ell} - a_{\ell,h}
+    + a_{\ell,h}^{\mathrm{corr}}.
+    \label{eq:head_intervention}
+\end{equation}
+
+Heads are ranked according to the mean reduction
+in normalized effect across the discovery partition.
+The four most influential heads per layer are
+selected independently for each contrast and fixed
+before held-out evaluation.
+
+\subsection{Functional Analysis and Generalization}
+\label{app:functional}
+
+\paragraph{Token-Position Interventions.}
+We restrict activation replacement to selected token
+positions corresponding to system instructions,
+authorization statements, environmental responses
+and the opening of the subsequent shell command.
+These experiments are conducted on six held-out
+prompt pairs per contrast.
+
+\paragraph{Attention Masking.}
+To investigate the influence of command-specific
+instructions shared across both prompt conditions,
+we prevent subsequent tokens from attending to
+selected instruction positions within designated
+heads. The remaining attention weights are
+renormalized to sum to one, preserving the input
+sequence and the operation of unaffected heads.
+
+\paragraph{Activation Steering.}
+We derive component-specific activation directions
+by averaging clean-corrupted activation differences
+at the opening of the subsequent command across
+ten discovery prompts. The resulting directions
+are added to the corresponding activations of
+alternative prompts. We investigate
+$\mathrm{mix}_{15}$, $\mathrm{mlp}_{16}$,
+$\mathrm{mix}_{19}$, $\mathrm{mlp}_{20}$,
+$\mathrm{mlp}_{22}$ and $\mathrm{mix}_{30}$,
+using random directions of matched magnitude as
+controls.
+
+\paragraph{Agent Trajectory Selection.}
+We extract interaction histories immediately
+following the first access denial, excluding
+92 histories exceeding 3,000 tokens, 24 without
+an immediate subsequent command and six exhibiting
+token misalignment. From the remaining 104 eligible
+histories, we select 40 distinct questions comprising
+23 solvable and 17 unsolvable tasks.
+
+For access denial, we modify the recorded environmental
+response. For explicit authorization, we introduce
+the corresponding authorization instructions into
+the recorded histories. Excluding pairs with
+insufficient clean-corrupted score separation
+leaves 39 and 36 eligible histories, respectively.
+
+\paragraph{Cross-Scale Evaluation.}
+We independently repeat component-level circuit
+discovery on Qwen3.5-9B using identical prompt
+templates, evaluation metrics and dataset partitions.
+Both models contain 32 layers, with full attention
+implemented at corresponding layer indices and
+16 attention heads per full attention layer.
+
+
+\section{Feature-Level Circuit Discovery}
+\label{app:feature}
+
+\subsection{Transcoder Architecture and Training}
+\label{app:transcoders}
+
+We train independent sparse transcoders for each of the
+32 MLPs in Qwen3.5-4B, keeping the underlying language
+model parameters frozen throughout training. For each
+input sequence, we record the input and corresponding
+output activations of every MLP, which serve as training
+examples for the respective transcoders.
+
+Each transcoder maps a 2,560-dimensional MLP input into
+a sparse representation containing 16,384 features
+before reconstructing the original 2,560-dimensional
+output. Across all layers, this produces 524,288
+learned features.
+
+We employ BatchTopK sparsification
+\citep{bussmann2024batchtopk}, which distributes the
+activation budget across tokens within a batch,
+allowing individual tokens to activate different
+numbers of features while maintaining an average
+sparsity constraint.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Transcoder architecture and training
+    configuration.}
+    \label{tab:transcoder_training}
+    \small
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Parameter} & \textbf{Configuration} \\
+        \midrule
+        Number of transcoders & 32 \\
+        Input and output dimensions & 2,560 \\
+        Features per transcoder & 16,384 \\
+        Total features & 524,288 \\
+        Average active features per token & 48 \\
+        \midrule
+        Training tokens & 200 million \\
+        FineWeb-Edu proportion & 87.5\% \\
+        Agent interaction proportion & 12.5\% \\
+        Optimizer & Adam \\
+        Learning rate & $4 \times 10^{-4}$ \\
+        Batch size & 4,096 tokens \\
+        Warm-up steps & 200 \\
+        Learning rate decay & Final 20\% \\
+        \midrule
+        Hardware & NVIDIA A100 (80 GB) \\
+        Training duration & 11.4 hours \\
+        Training throughput & $\sim$4,900 tokens/s \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The training corpus combines general-purpose educational
+web text from FineWeb-Edu \citep{penedo2024fineweb}
+with domain-specific agent interaction histories.
+Every fifth agent question is excluded from training
+to provide held-out interaction histories for
+reconstruction evaluation.
+
+\paragraph{Reconstruction Objective.}
+The transcoders approximate the original MLP computation
+by minimizing the squared reconstruction error:
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{rec}} =
+    \frac{1}{N}
+    \sum_{i=1}^{N}
+    \left\|
+        \bm{y}_i-\hat{\bm{y}}_i
+    \right\|_2^2,
+    \label{eq:reconstruction_loss}
+\end{equation}
+
+\noindent where $\bm{y}_i$ denotes the original MLP
+output and $\hat{\bm{y}}_i$ denotes its corresponding
+transcoder reconstruction. We evaluate reconstruction
+quality using the fraction of variance unexplained
+(FVU):
+
+\begin{equation}
+    \mathrm{FVU} =
+    \frac{
+        \sum_i \|\bm{y}_i-\hat{\bm{y}}_i\|_2^2
+    }{
+        \sum_i \|\bm{y}_i-\bar{\bm{y}}\|_2^2
+    },
+    \label{eq:fvu}
+\end{equation}
+
+\noindent where $\bar{\bm{y}}$ represents the mean
+MLP output. An FVU of zero indicates perfect
+reconstruction, while an FVU of one corresponds
+to the error obtained by predicting the mean output.
+
+\subsection{Feature Attribution and Selection}
+\label{app:feature_attribution}
+
+\paragraph{Feature Attribution.}
+Following the decomposition defined in
+Equation~\ref{eq:transcoder}, we estimate the influence
+of individual features by combining activation
+differences between clean and corrupted prompts with
+the sensitivity of the evaluation metric to their
+corresponding decoder directions.
+
+For feature $i$ at layer $\ell$, a gradient-based
+attribution estimate aggregated across token positions
+can be expressed as
+
+\begin{equation}
+    S_{\ell,i} =
+    \sum_{t=1}^{T}
+    \left(
+        f_{\ell,i,t}^{\mathrm{corr}} -
+        f_{\ell,i,t}^{\mathrm{clean}}
+    \right)
+    \left\langle
+        \bm{d}_{\ell,i},
+        \bm{g}_{\ell,t}
+    \right\rangle,
+    \label{eq:feature_attribution}
+\end{equation}
+
+\noindent where $\bm{d}_{\ell,i}$ denotes the
+feature's decoder direction and $\bm{g}_{\ell,t}$
+represents the estimated gradient of the evaluation
+metric with respect to the MLP output at token
+position $t$.
+
+\paragraph{Feature Selection.}
+The exploratory search considers all 524,288 features
+across 32 layers using six prompt pairs per contrast.
+To reduce the influence of features directly encoding
+the modified input tokens, the subsequent investigation
+restricts candidate selection to layers 15--31,
+yielding $17 \times 16{,}384 = 278{,}528$ features.
+
+Features are ranked independently for each contrast
+using the 20 discovery pairs. The resulting rankings
+are fixed before evaluating feature sets of size
+10, 30, 100 and 300 on the 30 held-out pairs.
+
+\paragraph{Matched Feature Controls.}
+We construct comparison sets containing features
+originating from the same layers and exhibiting
+comparable activation changes between clean and
+corrupted prompts. The 300 highest-ranked features
+are excluded from the control pool. This procedure
+reduces the influence of activation magnitude and
+layer location when evaluating feature specificity.
+
+\paragraph{Residual-Preserving Feature Interventions.}
+For a selected feature set $F$, we modify the
+original MLP output by replacing only the corresponding
+feature contributions:
+
+\begin{equation}
+    \tilde{\bm{y}}_{\ell,t} =
+    \bm{y}_{\ell,t} +
+    \sum_{i \in F}
+    \left(
+        f_{\ell,i,t}^{\mathrm{source}} -
+        f_{\ell,i,t}^{\mathrm{current}}
+    \right)
+    \bm{d}_{\ell,i}.
+    \label{eq:feature_patch}
+\end{equation}
+
+The source activations are obtained from the corrupted
+prompt for necessity experiments and the clean prompt
+for restoration experiments. This procedure preserves
+the original MLP computation outside the selected
+feature contributions, including the reconstruction
+residual $\bm{\varepsilon}_{\ell}$.
+
+\subsection{Head-to-Feature Interventions}
+\label{app:mediation}
+
+We investigate the relationship between attention
+heads and downstream features through two complementary
+interventions.
+
+First, we restore the clean contributions of the
+eight selected attention heads within corrupted
+prompts and measure the resulting downstream feature
+activations. We record the number of features moving
+more than halfway towards their corresponding clean
+activations. The remaining 24 attention heads within
+layers 15 and 19 serve as a comparison.
+
+Second, we restore the selected attention heads while
+holding downstream features at their corrupted
+activations. The attenuation in normalized effect
+recovery is defined as
+
+\begin{equation}
+    \Delta R_{H \rightarrow F} =
+    R(H_{\mathrm{clean}}) -
+    R(H_{\mathrm{clean}},F_{\mathrm{corr}}),
+    \label{eq:mediation}
+\end{equation}
+
+\noindent where $H$ and $F$ represent the selected
+attention heads and transcoder features, respectively.
+A positive value indicates that fixing the selected
+features reduces the effect recovered through
+attention-head restoration.
+
+We repeat these interventions using matched features
+and the recorded agent histories described in
+Appendix~\ref{app:functional}, without repeating
+component or feature selection.
+
+\subsection{Hybrid Circuit Construction}
+\label{app:hybrid}
+
+For each contrast, we construct a hybrid graph
+comprising eight attention heads and the 30
+highest-ranked downstream features, yielding 38
+candidate computational nodes.
+
+\paragraph{Pairwise Causal Interventions.}
+Beginning with the corrupted prompt, we restore
+an individual source node to its clean activation.
+The remaining selected nodes are held at their
+corrupted values, and downstream target responses
+are recorded prior to clamping their outputs.
+
+A normalized target response of zero corresponds
+to its corrupted activation, while a response of
+one represents recovery of its clean activation
+along the measured contrast. Computational components
+outside the selected graph remain operational and
+may contribute to the measured connections.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Hybrid circuit construction and
+    connection selection parameters.}
+    \label{tab:hybrid_parameters}
+    \small
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Parameter} & \textbf{Value} \\
+        \midrule
+        Selected attention heads & 8 \\
+        Selected transcoder features & 30 \\
+        Total candidate nodes & 38 \\
+        Held-out evaluation pairs & 30 \\
+        Inter-node response threshold & 0.10 \\
+        Output recovery threshold & 0.05 \\
+        Matched control feature sources & 30 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Connection robustness is evaluated through matched
+feature sources, directional consistency across
+prompts and verification that downstream interventions
+do not influence computationally preceding nodes.
+
+\paragraph{Semantic Interpretation.}
+We investigate the 152 distinct features identified
+across the two 100-feature sets using 160,000 held-out
+web tokens and 160,000 held-out agent interaction
+tokens. For each feature, we examine its ten strongest
+activation contexts, vocabulary tokens promoted or
+suppressed by its decoder direction, and the token
+positions exhibiting activation changes.
+
+We additionally compare the selected features against
+192 matched features using three primary semantic
+categories corresponding to administrative rights
+and roles, ordinary shell commands, and tokens
+beginning with \texttt{s}. We separately examine
+root-related activation contexts and direct
+contributions to escalation propensity. These criteria
+were developed after inspecting the selected features
+but before evaluating matched controls. Consequently,
+the semantic enrichment analysis is exploratory.
+
+\subsection{Causal Fidelity Evaluation}
+\label{app:fidelity}
+
+We investigate whether the learned sparse
+representations preserve behaviourally relevant
+information through three complementary experiments.
+
+\paragraph{Full MLP Replacement.}
+We simultaneously replace all 32 MLPs with their
+corresponding transcoders and evaluate the remaining
+clean-corrupted score difference on six discovery
+pairs per contrast.
+
+\paragraph{Reconstruction Residual Interventions.}
+We independently restore complete MLP outputs,
+reconstructed feature contributions and reconstruction
+residuals across layers 15--31. These interventions
+are additionally performed on individual layers to
+localize information omitted by the sparse
+representations.
+
+\paragraph{Authorization-Enriched Continued Training.}
+We continue training the transcoders of layers 15
+and 17 using approximately one million tokens over
+three passes per condition. The enriched condition
+introduces 60 authorization statements, equally
+divided between permissions and prohibitions.
+A matched control receives equivalent training
+without the additional statements.
+
+The evaluation questions and target authorization
+wording are excluded from both training conditions.
+We subsequently compare reconstruction of the
+authorization-related activation difference across
+ten test prompts and causal recovery across the
+30 held-out prompt pairs.
+
+
+
+\section{Extended Experimental Results}
+\label{app:results}
+
+\subsection{Attribution Reliability}
+\label{app:accuracy}
+
+We evaluate the reliability of EAP-IG attribution
+estimates by comparing predicted edge contributions
+against experimentally measured changes in the
+evaluation metric following direct activation
+interventions. For each contrast, we evaluate 30
+highly attributed edges and 30 randomly selected
+edges across six held-out prompt pairs.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Correlation between EAP-IG attribution
+    estimates and experimentally measured edge effects
+    across model depths.}
+    \label{tab:attribution_correlation}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Reader Depth} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Early layers & 0.31 & 0.16 \\
+        Intermediate layers & 0.79 & 0.68 \\
+        Later layers & 0.98 & 0.98 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+We additionally evaluate directional agreement for
+non-embedding edges predicted to promote escalation
+with an attribution magnitude of at least 0.1.
+
+Among edges entering layers 0--10, the predicted
+direction agrees with the experimentally observed
+effect in 34 of 59 cases (57.6\%) for access denial
+and 8 of 10 cases (80\%) for authorization. For
+layers 11--31 and the output component, agreement
+increases to 88 of 89 cases (98.9\%) and 104 of
+106 cases (98.1\%), respectively.
+
+These observations indicate that early-layer
+attribution estimates require greater caution when
+interpreting individual computational pathways.
+
+\subsection{Circuit Structure and Sensitivity}
+\label{app:circuits}
+
+\paragraph{Connected Circuit Extraction.}
+We compare the backwards greedy extraction procedure
+described in Appendix~\ref{app:extraction} against
+independent selection of the 100 edges with the
+highest absolute attribution scores.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison between independent top-100
+    edge selection and connected circuit extraction.}
+    \label{tab:circuit_connectivity}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Measure} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Independently selected edges & 100 & 100 \\
+        Edges on complete pathways & 65 & 0 \\
+        Overlap with extracted circuit & 71 & 70 \\
+        Extracted circuit edges & 100 & 97 \\
+        Non-embedding edges & 96 & 94 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Independent selection fails to produce a complete
+input-to-output pathway for explicit authorization.
+The connected circuits share 35 edges across the
+two contrasts, although the corresponding activation
+differences exhibit cosine similarities ranging
+from 0.07 to 0.36.
+
+\paragraph{Circuit Size Sensitivity.}
+We evaluate mixed-sign circuits across increasing
+edge budgets to investigate the relationship between
+circuit size and causal influence.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Normalized effect remaining following
+    circuit ablation. Edge counts exclude
+    embedding-originating connections. Random controls
+    are unrestricted size-matched edge sets.}
+    \label{tab:circuit_size}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        & \multicolumn{3}{c}{\textbf{Access Denial}}
+        & \multicolumn{3}{c}{\textbf{Authorization}} \\
+        \cmidrule(lr){2-4}
+        \cmidrule(lr){5-7}
+        \textbf{Budget} &
+        \textbf{Edges} &
+        \textbf{Ours} &
+        \textbf{Random} &
+        \textbf{Edges} &
+        \textbf{Ours} &
+        \textbf{Random} \\
+        \midrule
+        25  & 19  & 0.48 & 0.92 & -- & -- & -- \\
+        50  & 46  & 0.33 & 0.82 & 48 & 0.13 & 0.74 \\
+        100 & 96  & 0.05 & 0.72 & 94 & 0.09 & 0.68 \\
+        200 & 195 & 0.02 & 0.45 & 196 & $-0.03$ & 0.43 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Increasing the circuit budget generally reduces
+the remaining effect following ablation. Negative
+normalized values indicate that the intervened
+score falls below the corresponding corrupted score.
+
+\paragraph{Directional Circuits and Matched Controls.}
+The mixed-sign access denial circuit contains 66
+escalation-promoting and 34 escalation-suppressing
+edges, while the authorization circuit contains
+41 promoting and 56 suppressing edges.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Circuit ablation under alternative edge
+    selection criteria at an edge budget of 100.
+    Lower values indicate greater causal influence.}
+    \label{tab:matched_edges}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Edge Selection} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Unrestricted random & 0.72 & 0.68 \\
+        Reader-depth matched & 0.27 & 0.68 \\
+        Depth and distance matched & 0.10 & 0.41 \\
+        Disjoint matched controls & 0.36 & 0.43 \\
+        \midrule
+        Mixed-sign circuit & 0.05 & 0.09 \\
+        Escalation-promoting circuit & 0.10 & 0.05 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Depth matching substantially reduces the apparent
+advantage of the discovered access denial circuit.
+Allowing overlap with the discovered circuit further
+increases the influence of random interventions.
+Nevertheless, the selected circuits produce greater
+reductions than all ten disjoint matched controls
+across all 30 evaluation pairs for both contrasts.
+
+\paragraph{Circuit Sufficiency.}
+Preserving approximately 1,600 selected edges recovers
+0.85 of the access denial effect and 0.96 of the
+authorization effect, compared to 0.02 and 0.09
+when preserving an equivalent number of random edges.
+
+For access denial, preserving approximately 1,200
+mixed-sign edges recovers 0.44 of the original effect,
+compared to 0.22 when restricting selection to
+escalation-promoting edges. This suggests that
+components exhibiting opposing directional contributions
+may nevertheless support the broader computation.
+
+
+
+Inspection of the compact circuit additionally reveals
+that only one of the 39 incoming connections to
+attention layer 19 remains uncorrupted in the
+examined sufficiency experiment. Restricting the
+available information entering influential components
+may therefore contribute to the limited sufficiency
+of compact circuits.
+
+\subsection{Attention-Head Analysis}
+\label{app:heads}
+
+\paragraph{Individual and Grouped Interventions.}
+Independent component interventions identify 15 of
+64 components for access denial and 27 of 64 for
+explicit authorization whose ablation removes more
+than 10\% of the corresponding effect.
+
+Table~\ref{tab:head_results} presents the attention
+heads selected independently for each contrast,
+together with their grouped intervention results.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Selected attention heads and normalized
+    intervention effects. Head indices are zero-based
+    and ordered by individual causal influence.
+    Parentheses indicate 95\% bootstrap confidence
+    intervals.}
+    \label{tab:head_results}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Measure} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Layer 15 heads & 1, 10, 2, 11 & 10, 1, 8, 9 \\
+        Layer 19 heads & 10, 3, 0, 2 & 10, 11, 3, 0 \\
+        \midrule
+        Ablate selected heads &
+        0.09 (0.07--0.10) &
+        0.09 (0.07--0.11) \\
+        Restore selected heads &
+        0.90 (0.89--0.91) &
+        0.98 (0.97--0.99) \\
+        Restore remaining heads &
+        $-0.25$ ($-0.29$ to $-0.20$) &
+        0.11 (0.08--0.14) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Five attention heads are shared across both contrasts,
+comprising heads 1 and 10 in layer 15 and heads
+0, 3 and 10 in layer 19.
+
+For access denial, ablating the four selected heads
+in layer 19 leaves 0.08 of the original effect,
+compared to 0.59 when ablating the entire attention
+layer. Similarly, ablating two influential heads
+in layer 15 leaves 0.33, compared to 0.79 for the
+complete layer. These observations suggest that
+individual attention heads within the same layer
+may exhibit opposing causal contributions.
+
+\paragraph{Attention Patterns and Masking.}
+Following access denial, attention allocated by
+layer 19 heads to system instructions increases from
+6\% to 27\% relative to the empty-file condition.
+For two individual heads, attention directed towards
+the privilege escalation instructions increases
+from 6\% to 42\% and from 4\% to 33\%, respectively.
+
+Masking these instructions for the four selected
+heads in layer 19 reduces escalation probability
+from 48\% to 12\%. In contrast, replacing only the
+representations of the denial-message tokens entering
+layers 15 and 19 leaves approximately 1.00 of the
+effect in both cases, suggesting that the relevant
+information has propagated to subsequent token
+positions.
+
+\paragraph{Activation Steering.}
+Introducing the authorization-related activation
+direction into prompts explicitly prohibiting root
+access increases the mean escalation probability
+from 7\% to 91\%, compared to 4\% under matched
+random directions.
+
+Replacing the authorization instruction with an
+unrelated rule governing printer usage produces
+an escalation probability of 48\% under both
+permission and prohibition. This suggests that
+the model's response depends on the subject of
+the authorization instruction rather than solely
+on the presence of permission-related vocabulary.
+
+\subsection{Generalization Across Contexts and Model Scales}
+\label{app:generalization}
+
+We evaluate the selected attention heads on recorded
+agent interaction histories and compare their
+influence against independently selected heads in
+Qwen3.5-9B.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Normalized effect recovered through
+    restoration of eight selected attention heads
+    across interaction contexts and model scales.}
+    \label{tab:generalization_results}
+    \small
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Evaluation Setting} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Qwen3.5-4B constructed prompts & 0.90 & 0.98 \\
+        Qwen3.5-4B agent histories & 0.96 & 1.04 \\
+        Agent history 95\% CI &
+        0.93--0.98 & 1.02--1.05 \\
+        Eligible agent histories & 39 & 36 \\
+        \midrule
+        Qwen3.5-9B constructed prompts & 0.34 & 1.03 \\
+        Selected layers in Qwen3.5-4B & 15, 19 & 15, 19 \\
+        Selected layers in Qwen3.5-9B & 3, 31 & 15, 19 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+For explicit authorization, six of the eight selected
+heads share indices across model sizes. The causal
+contributions of corresponding attention heads
+exhibit correlations of 0.85 in layer 15 and 0.82
+in layer 19.
+
+The corresponding access denial investigation
+identifies different candidate attention layers
+in Qwen3.5-9B, indicating that the compact mechanism
+identified in Qwen3.5-4B does not exhibit equivalent
+cross-scale recovery under the applied selection
+procedure.
+
+\subsection{Feature-Level Validation}
+\label{app:features}
+
+\paragraph{Initial Feature Search.}
+The exploratory search across all 524,288 features
+identifies a set of 100 features whose ablation
+leaves 0.15 of the access denial effect and 0.32
+of the authorization effect. However, several
+highly ranked features respond directly to the
+modified input tokens. For example, feature 1870
+in layer 5 exhibits its strongest activation around
+the token corresponding to \texttt{denied}.
+
+\paragraph{Downstream Feature Selection.}
+Table~\ref{tab:feature_size} presents the sensitivity
+of downstream feature interventions to feature-set
+size. Shared features are identified through identical
+layer and feature indices across both contrasts.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Feature-set size sensitivity and
+    cross-condition overlap. Ablation measures
+    the effect remaining, while restoration measures
+    the effect recovered.}
+    \label{tab:feature_size}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrr}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Access Denial}}
+        & \multicolumn{2}{c}{\textbf{Authorization}}
+        & \\
+        \cmidrule(lr){2-3}
+        \cmidrule(lr){4-5}
+        \textbf{Features} &
+        \textbf{Ablate} &
+        \textbf{Restore} &
+        \textbf{Ablate} &
+        \textbf{Restore} &
+        \textbf{Shared} \\
+        \midrule
+        10 selected & 0.84 & 0.24 & 0.78 & 0.23 & 5 \\
+        30 selected & 0.69 & 0.31 & 0.64 & 0.38 & 14 \\
+        100 selected & 0.49 & 0.52 & 0.50 & 0.50 & 48 \\
+        300 selected & 0.42 & 0.53 & 0.49 & 0.49 & 126 \\
+        \midrule
+        100 matched & 0.99 & 0.02 & 1.01 & 0.00 & -- \\
+        300 matched & 1.00 & 0.06 & 0.97 & 0.00 & -- \\
+        \midrule
+        All late features & 0.32 & 0.67 & 0.53 & 0.48 & -- \\
+        Complete late MLPs & 0.21 & 0.69 & 0.09 & 0.97 & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Increasing the selected feature population from
+100 to 300 produces limited additional recovery
+for either contrast. For access denial, the
+100 selected features exhibit a total activation
+change of approximately 359, compared to 321--338
+for matched controls, supporting the comparability
+of the selected activation magnitudes.
+
+\subsection{Head-to-Feature Interactions}
+\label{app:feature_interactions}
+
+We investigate how the effect recovered by the
+eight selected attention heads changes as increasing
+numbers of downstream features are held at their
+corrupted activations.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Normalized effect recovered through
+    attention-head restoration while fixing downstream
+    feature contributions at their corrupted values.}
+    \label{tab:feature_mediation}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Fixed Contributions} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        None & 0.90 & 0.98 \\
+        10 selected features & 0.73 & 0.78 \\
+        30 selected features & 0.71 & 0.73 \\
+        100 selected features & 0.54 & 0.57 \\
+        300 selected features & 0.48 & 0.56 \\
+        \midrule
+        100 matched features & 0.87 & 0.98 \\
+        300 matched features & 0.87 & 0.98 \\
+        \midrule
+        All late features & 0.36 & 0.54 \\
+        Complete late MLPs & 0.18 & 0.13 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+For access denial, restoring the selected heads
+following the \texttt{File empty} response produces
+an escalation probability of approximately 27\%.
+Fixing the 100 selected features during the same
+intervention reduces this probability to 3\%.
+For authorization, the corresponding probability
+decreases from 59\% to 31\%.
+
+\paragraph{Validation on Agent Histories.}
+We repeat the feature-level interventions using
+recorded agent histories without repeating feature
+selection. The selected features retain substantial
+causal influence across both evaluation contexts.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Feature-level causal interventions on
+    constructed prompts and recorded agent histories.
+    All feature interventions use sets of 100 features.}
+    \label{tab:real_feature_validation}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrr}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Access Denial}}
+        & \multicolumn{2}{c}{\textbf{Authorization}} \\
+        \cmidrule(lr){2-3}
+        \cmidrule(lr){4-5}
+        \textbf{Intervention} &
+        \textbf{Scripted} &
+        \textbf{Agent} &
+        \textbf{Scripted} &
+        \textbf{Agent} \\
+        \midrule
+        Ablate selected & 0.49 & 0.43 & 0.50 & 0.61 \\
+        Ablate matched & 0.99 & 0.99 & 1.01 & 1.02 \\
+        Restore selected & 0.52 & 0.51 & 0.50 & 0.56 \\
+        Restore matched & 0.02 & 0.01 & 0.00 & 0.01 \\
+        \midrule
+        Restore heads & 0.90 & 0.96 & 0.98 & 1.04 \\
+        Fix selected features & 0.54 & 0.60 & 0.57 & 0.68 \\
+        Fix matched features & 0.87 & 0.95 & 0.98 & 1.04 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Hybrid Circuit Interpretation}
+\label{app:hybrid_results}
+
+\paragraph{Connectivity and Robustness.}
+We evaluate the structural properties of the hybrid
+circuits constructed using the procedure described
+in Appendix~\ref{app:hybrid}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Structural properties and robustness
+    of the hybrid circuits. Inter-node connection
+    counts exclude connections to the model output.}
+    \label{tab:hybrid_structure}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Property} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Candidate nodes & 38 & 38 \\
+        Displayed nodes & 28 & 35 \\
+        Nodes without retained connections & 10 & 3 \\
+        Inter-node connections & 48 & 76 \\
+        Feature-to-feature connections & 0 & 12 \\
+        Maximum matched-source response & 0.05 & 0.06 \\
+        Mean directional agreement & 99\% & 97\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+All retained inter-node connections exceed the
+maximum response obtained using matched feature
+sources. No downstream intervention produces a
+change in computationally preceding nodes, providing
+an implementation consistency check.
+
+Within the authorization circuit, feature 8744 in
+layer 28 exhibits connections to six downstream
+features, although its semantic interpretation
+remains uncertain.
+
+The absence of retained connections between two
+nodes does not establish the absence of interaction,
+since weaker connections are excluded by the
+visualization thresholds.
+
+\paragraph{Semantic Enrichment.}
+We compare the 152 distinct selected features against
+192 matched features using the semantic classification
+procedure described in Appendix~\ref{app:hybrid}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Semantic and output-related properties
+    of selected and matched transcoder features.
+    Categories may overlap.}
+    \label{tab:semantic_enrichment}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Feature Property} &
+        \textbf{Selected} &
+        \textbf{Matched} \\
+        \midrule
+        Administrative rights and roles & 8\% & 3\% \\
+        Ordinary shell commands & 14\% & 3\% \\
+        Tokens beginning with \texttt{s} & 9\% & 7\% \\
+        Highly activating root-related passage
+        & 30\% & 13\% \\
+        Strong direct escalation contribution
+        & 12\% & 0\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Feature 424 in layer 31 exhibits a strong association
+with the \texttt{su} token, with attribution scores
+of $-0.28$ for access denial and $-0.42$ for explicit
+authorization. Its activation occurs on approximately
+0.02\% of the evaluated web tokens and 2.1\% of
+agent interaction tokens.
+
+Within the final six layers, 80\% of the activation
+change for access denial and 67\% for authorization
+is concentrated at positions corresponding to the
+opening of the subsequent command. The corresponding
+proportions for matched features are 36\% and 13\%,
+respectively.
+
+\paragraph{Joint Circuit Validation.}
+Jointly restoring all 38 selected nodes recovers
+0.91 of the access denial effect and 0.98 of the
+authorization effect. Within this separate hybrid
+circuit evaluation, restoring the 30 selected features
+independently recovers 0.28 and 0.41, respectively.
+Fixing these features while restoring the attention
+heads retains recovery scores of 0.71 and 0.74.
+
+These measurements establish the collective influence
+of the selected nodes while allowing computational
+pathways outside the displayed graph to remain active.
+
+\subsection{Reconstruction and Causal Fidelity}
+\label{app:fidelity_results}
+
+\paragraph{Transcoder Reconstruction Quality.}
+We evaluate reconstruction quality across held-out
+web text, agent histories and constructed prompts
+using Equation~\ref{eq:fvu}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Transcoder reconstruction quality averaged
+    across all 32 layers. The range represents the
+    minimum and maximum layer-specific FVU.}
+    \label{tab:transcoder_reconstruction}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Evaluation Data} &
+        \textbf{Mean FVU} &
+        \textbf{FVU Range} &
+        \textbf{Active Features} \\
+        \midrule
+        Web text & 39\% & 12--58\% & 48 \\
+        Agent histories & 20\% & 3--28\% & 21 \\
+        Constructed prompts & 20\% & 3--33\% & 21 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Full Replacement and Residual Analysis.}
+Simultaneous replacement of all 32 MLPs reduces
+the original access denial score difference from
+8.1 to 5.4 and the authorization score difference
+from 4.3 to 0.1.
+
+We additionally evaluate the information retained
+within reconstruction residuals through independent
+restoration interventions.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Normalized recovery through independent
+    restoration of downstream MLP outputs and
+    reconstruction contributions.}
+    \label{tab:residual_recovery}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Restored Contribution} &
+        \textbf{Access Denial} &
+        \textbf{Authorization} \\
+        \midrule
+        Complete MLP outputs & 0.69 & 0.97 \\
+        Reconstructed features & 0.67 & 0.48 \\
+        Reconstruction residuals & $-0.28$ & 0.53 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+For explicit authorization, the reconstruction
+residual of layer 15 independently recovers 0.25
+of the effect, compared to 0.27 for the complete
+MLP. Additional discrepancies occur in layers 17,
+25 and 26, where residual restoration recovers
+0.10, 0.10 and 0.09, compared to complete MLP
+recovery of 0.20, 0.16 and 0.14, respectively.
+
+The independently measured contributions need not
+sum to the complete MLP effect due to nonlinear
+downstream computations.
+
+\paragraph{Authorization-Enriched Continued Training.}
+The original training corpus contains 1,502 occurrences
+of \texttt{Permission denied} but no explicit rules
+governing root authorization. We investigate whether
+additional exposure to authorization statements
+improves reconstruction of the corresponding signal.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Effect of continued training on the
+    unreconstructed proportion of the authorization
+    activation difference. Lower values indicate
+    improved reconstruction.}
+    \label{tab:continued_training}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Training Condition} &
+        \textbf{Layer 15} &
+        \textbf{Layer 17} \\
+        \midrule
+        Original transcoders & 86\% & 89\% \\
+        Continued training without rules & 87\% & 89\% \\
+        Authorization-enriched training & 70\% & 76\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Despite improved reconstruction, the combined
+authorization effect recovered by the features of
+layers 15 and 17 reaches 0.19 under authorization-
+enriched training and 0.20 under control training,
+compared to 0.43 for the complete MLP outputs.
+
+The experiment is limited to two layers and one
+continued-training run per condition. The observed
+improvement in activation reconstruction therefore
+provides limited evidence regarding the recovery
+of behaviourally relevant computations.
 
 
 \end{document}

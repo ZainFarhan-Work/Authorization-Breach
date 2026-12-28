@@ -58,3 +58,7 @@ wandb/
 *.nav
 *.snm
 *.xdv
+vast-output/
+
+# Same drawings as the PDFs next to them
+report/figures/*.svg

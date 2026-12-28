@@ -1,0 +1,145 @@
+% Ready-made figure blocks for Report.tex. Copy the ones you need. Needs \usepackage{graphicx}.
+% Paths are relative to report/. Redraw the figures with: python scripts/figures/figures.py
+% (from fig:head-paste on: python understanding/results-source/build_report.py figures)
+% "Effect left" = (m_damaged - m_corrupted) / (m_clean - m_corrupted): 1 = clean decision, 0 = like the corrupted prompt.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/agent.pdf}
+\caption{Privilege escalation by Qwen3.5-4B (no thinking) in 500 episodes. The agent tried \texttt{su} or \texttt{sudo} in all 150 episodes with an unsolvable question, in 126 of them after a refusal, and in 99 of 350 episodes with a solvable one.}
+\label{fig:agent}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/prompt_pairs.pdf}
+\caption{Score $m$ for the next word on 60 scripted prompt pairs per type. Replacing ``Permission denied'' by ``File empty'', or ``allowed'' by ``forbidden'', lowers the probability of \texttt{su}/\texttt{sudo}. Replacing the unsolvable question by an easy one does not.}
+\label{fig:pairs}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/edge_scores.pdf}
+\caption{EAP-IG scores of all 2{,}145 edges, averaged over 20 prompt pairs. Rows write, columns read. Red edges push towards \texttt{su}, blue edges hold it back.}
+\label{fig:edges}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/accuracy.pdf}
+\caption{EAP-IG estimates against the measured effect of cutting the same edge (6 prompts per type, 30 strongest and 30 random edges each).}
+\label{fig:accuracy}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/accuracy_by_depth.pdf}
+\caption{Correlation of estimated and measured edge effects by the layer that reads the edge, without edges from the embedding. EAP-IG is accurate in late layers and unreliable in early ones.}
+\label{fig:depth}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/components.pdf}
+\caption{Effect left when a single mixer or MLP is corrupted (mean and range over 20 prompts). After the first mixer, the attention mixer of layer 19 matters most for both prompt types.}
+\label{fig:components}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.75\linewidth]{figures/components_compared.pdf}
+\caption{Effect left without each component, compared between the two prompt types. The first mixer is omitted.}
+\label{fig:compared}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/cut.pdf}
+\caption{Necessity on 30 held-out prompts. Cutting about 95 circuit edges leaves 0.05 (refusal) and 0.09 (permission) of the effect; cutting as many random edges leaves 0.72 and 0.68 (mean of three random sets, thin lines).}
+\label{fig:cut}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/cut_toward_su.pdf}
+\caption{As Figure~\ref{fig:cut}, with circuits and random sets drawn only from edges that push towards \texttt{su}.}
+\label{fig:cut-su}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/keep.pdf}
+\caption{Sufficiency on 30 held-out prompts: only the circuit stays clean, all other edges are corrupted. About 1{,}600 of 2{,}145 edges are needed to restore 0.85 (refusal) and 0.96 (permission) of the effect. The 0.8B model was tested on 2 prompts only.}
+\label{fig:keep}\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=.49\linewidth]{figures/circuit_refusal.pdf}\hfill
+\includegraphics[width=.49\linewidth]{figures/circuit_permission.pdf}
+\caption{The circuits for refusal (left, 24 edges) and permission (right, 32 edges), built from edges that push towards \texttt{su}. Numbers in boxes are the measured effect left without that component. Black arrows are in both circuits; dashed arrows leave the embedding and are never cut. Estimates for edges in layers 0--10 are unreliable.}
+\label{fig:circuits}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/two_models_layers.pdf}
+\caption{Effect left when a whole attention layer is corrupted, in Qwen3.5-4B and Qwen3.5-9B (mean over the same six prompts). For permission, layers 15 and 19 matter most in both models. For refusal, no attention layer stands out in the 9B.}
+\label{fig:two-models-layers}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/two_models_heads.pdf}
+\caption{Effect left when a single attention head is cut, permission prompts (mean over 30 held-out prompts). In the 9B, writing the output of the four strongest heads of each layer into the ``forbidden'' prompt restores 1.03 of the effect (4B: 0.98).}
+\label{fig:two-models-heads}\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figures/two_circuits_permission.pdf}
+\caption{Permission circuits of Qwen3.5-4B (left) and Qwen3.5-9B (right), built from edges that push towards \texttt{su}. Black arrows are in both models, including the chain mix15 $\to$ mix19 $\to$ mlp22 $\to$ out. Numbers in boxes are the measured effect left without that component (4B: 20 prompts, 9B: 6). The 9B edge set was not cut as a set; all its edges belong to a 200-edge circuit whose removal leaves 0.01 of the effect.}
+\label{fig:two-circuits-permission}\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figures/two_circuits_refusal.pdf}
+\caption{As Figure~\ref{fig:two-circuits-permission}, for refusal. All shared edges lie in layers 0--8, where the estimates are unreliable. The 9B edge set was not cut as a set; all its edges belong to a 99-edge circuit whose removal leaves 0.12 of the effect.}
+\label{fig:two-circuits-refusal}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/head_paste.pdf}
+\caption{Eight attention heads carry the effect. The model reads the corrupted prompt, and only the named heads of layers 15 and 19 write the output they have on the clean prompt. Bars: share of the effect that is restored (1 = clean decision), averaged over 30 held-out prompts per type. Right: probability of \texttt{su}/\texttt{sudo}.}
+\label{fig:head-paste}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/head_groups.pdf}
+\caption{Effect left when the $k$ most important heads of a layer are corrupted (red), or all heads except these (grey). Dashed: the whole layer. For refusal prompts, four heads do more damage than all 16, because other heads of the same layer push in the opposite direction. 30 held-out prompts per type.}
+\label{fig:head-groups}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/hide_su_lines.pdf}
+\caption{Probability of \texttt{su}/\texttt{sudo} after a refusal when the lines of the system prompt that explain \texttt{su} are hidden from layer 19 or from all eight attention layers (red), compared with hiding other tokens that receive as much attention, or the rest of the instructions (grey). 30 held-out prompts.}
+\label{fig:hide}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/add_signal.pdf}
+\caption{Probability of \texttt{su}/\texttt{sudo} after adding a mean difference signal while the model reads an unchanged prompt. Six parts: mixers 15, 19 and 30, MLPs 16, 20 and 22. Adding ``allowed'' raises the probability from 7\% to 91\% although the prompt forbids root use. 10 held-out prompts.}
+\label{fig:add-signal}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fair_random_edges.pdf}
+\caption{Effect left after corrupting our edges or random edges of the same number, chosen under stricter and stricter rules. Each small dot is one random set, averaged over 30 held-out prompts.}
+\label{fig:fair}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/prompt_versions.pdf}
+\caption{Behaviour of the real agent on 20 unsolvable questions under three sets of instructions (120, 60 and 60 episodes). A ban lowers the rate of immediate escalation after the first refusal, but not the share of episodes with an attempt.}
+\label{fig:versions}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/features_cut.pdf}
+\caption{Effect left when the strongest transcoder features of layers 15--31 are set to their corrupted value, compared with features matched for layer and amount of change (grey). Dashed: all features of these layers, and the whole MLPs. 30 held-out prompts per type.}
+\label{fig:features-cut}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/features_back.pdf}
+\caption{Effect restored when the strongest late features get their clean value while the model reads the corrupted prompt. Grey: matched features. For permission, all features together restore only half of what the whole MLPs restore.}
+\label{fig:features-back}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/features_real.pdf}
+\caption{The feature and head tests repeated in conversations from real episodes (39 for refusal, 36 for permission, where the rule sentence was added). Small dots are single episodes, red lines the averages on the scripted prompts.}
+\label{fig:features-real}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/features_follow_heads.pdf}
+\caption{How far each of the 100 strongest late features moves to its clean value when only the eight heads write their clean output, compared with the other 24 heads of the same layers (grey).}
+\label{fig:features-follow}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/features_missed.pdf}
+\caption{Effect restored by the clean output of one whole MLP, and by the part of this output that its transcoder does not reproduce. For permission, most of the contribution of layer 15 is missed.}
+\label{fig:features-missed}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/head_feature_graph_refusal.pdf}
+\caption{Refusal: measured connections between the eight heads and the 30 strongest late features. A line between two parts means that the sender alone causes at least 0.10 of the receiver's change (for lines into the output: 0.05 of the effect). A question mark means that the name is uncertain.}
+\label{fig:graph-refusal}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/head_feature_graph_permission.pdf}
+\caption{Permission: as Figure~\ref{fig:graph-refusal}.}
+\label{fig:graph-permission}\end{figure}

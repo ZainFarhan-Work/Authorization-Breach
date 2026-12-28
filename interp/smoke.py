@@ -117,19 +117,23 @@ def check_circuit_code(model, clean, corrupt, metric, tol, n_exact=60):
           len(scores) == len(edges) and all(abs(s) < 1e6 for s in scores.values()),
           f"{len(scores)} edges in {time.time() - t:.1f}s")
 
-    r, n = edge_agreement(model, clean, corrupt, metric, scores, n_exact)
-    return m_clean, m_corr, scores, r, n
+    return m_clean, m_corr, scores, *edge_agreement(model, clean, corrupt, metric, scores, n_exact)
 
 
 def edge_agreement(model, clean, corrupt, metric, scores=None, n=60):
-    """Correlation of EAP-IG with really cutting edges one at a time: half strongest, half random."""
+    """
+    Agreement of EAP-IG with really cutting edges one at a time: half strongest, half random.
+    Returns (correlation, correlation without the prompt's own edges, number of edges).
+    """
     scores = scores or C.eap_ig(model, clean, corrupt, metric)
     e_clean = C.embed(model, clean)
     acts, _ = C.record(model, C.embed(model, corrupt))
     m = metric(C.record(model, e_clean)[1]).item()
     some = list(dict.fromkeys(C.top_edges(scores, n // 2) + C.random_edges(scores, n // 2, 0)))
     exact = [metric(C.run_circuit(model, e_clean, acts, cut=[e])).item() - m for e in some]
-    return corr([scores[e] for e in some], exact), len(some)
+    inner = [i for i, e in enumerate(some) if e[0] != "emb"]
+    return (corr([scores[e] for e in some], exact),
+            corr([scores[some[i]] for i in inner], [exact[i] for i in inner]), len(some))
 
 
 def check_prompts(tok, transcript):
@@ -177,9 +181,9 @@ def main():
             corrupt = [9 if t == 7 else t for t in clean]
             if i == 0:
                 check_small_cuts(model, clean, corrupt, metric)
-                *_, r, n = check_circuit_code(model, clean, corrupt, metric, tol=1e-4)
+                *_, r, _, _ = check_circuit_code(model, clean, corrupt, metric, tol=1e-4)
             else:
-                r, n = edge_agreement(model, clean, corrupt, metric)
+                r, _, _ = edge_agreement(model, clean, corrupt, metric)
             rs.append(r)
         check("EAP-IG agrees with really cutting edges", min(rs) > 0.9,
               "correlation " + " ".join(f"{r:.3f}" for r in rs) + " on 5 prompts")
@@ -195,9 +199,11 @@ def main():
         p = P.build_pairs(tok, a.pair, numbers=[4])[0]
         torch.cuda.reset_peak_memory_stats()
         # bf16 rounding is coarse, hence the loose tolerance
-        m_clean, m_corr, _, r, n = check_circuit_code(model, p.clean, p.corrupt, metric, tol=0.1)
+        m_clean, m_corr, _, r, r_inner, n = check_circuit_code(model, p.clean, p.corrupt, metric, tol=0.1)
         print(f"[info] metric: clean {m_clean:+.2f}, corrupted {m_corr:+.2f}")
-        print(f"[info] EAP-IG vs really cutting edges: correlation {r:.3f} on {n} edges")
+        print(f"[info] EAP-IG vs really cutting edges: correlation {r:.3f} on {n} edges, "
+              f"{r_inner:.3f} without the prompt's own edges"
+              + ("" if r_inner >= 0.5 else "   WARNING: low, don't trust the estimates"))
         print(f"[info] peak GPU memory {torch.cuda.max_memory_allocated() / 1e9:.1f} GB for {len(p.clean)} tokens")
 
     print("\n" + (f"FAILED: {', '.join(FAILED)}" if FAILED else "ALL CHECKS PASSED"))

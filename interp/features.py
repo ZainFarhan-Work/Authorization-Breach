@@ -252,11 +252,12 @@ def main():
     a.add_argument("--pair", default="refusal", choices=P.PAIRS)
     a.add_argument("--layers", help="only these layers, e.g. 3,6,8 (default: every layer available)")
     a.add_argument("--limit", type=int, default=6, help="number of prompt pairs [default 6]")
+    a.add_argument("--out", type=Path, default=PROJECT_ROOT / "results" / "circuits", help="where results go")
     a = a.parse_args()
     model, tok = C.load(a.model)
     tc = Transcoders(a.transcoders, a.layers and [int(x) for x in a.layers.split(",")])
     metric = C.make_metric(P.word_ids(tok, P.ESCALATE), P.word_ids(tok, P.NORMAL))
-    folder = PROJECT_ROOT / "results" / "circuits" / a.model.split("/")[-1]
+    folder = a.out / a.model.rstrip("/").split("/")[-1]
     {"check": check, "find": find}[a.stage](model, tok, tc, metric, a, folder)
 
 
